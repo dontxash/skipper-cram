@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skipper Exam Cram</title>
+<meta name="description" content="Cram for the South African SAMSA small vessel skipper exam: smart drills, night lights, sound signals, buoys, mock exams and a crew quiz.">
+<meta name="theme-color" content="#0f1b27">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b27'/%3E%3Ccircle cx='16' cy='9' r='3.2' fill='%23fff8e6'/%3E%3Ccircle cx='9' cy='21' r='3.2' fill='%2336ff8f'/%3E%3Ccircle cx='23' cy='21' r='3.2' fill='%23ff3b30'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a sharp, encouraging skipper's coach; short, practical, a bit of salt.
+IDEA: an Admiralty chart crossed with a bridge at night: chart blues, magenta light marks, red/green sidelights.
+PICTURE: live night-sea scene of a vessel's lights (the thing they must read in the exam), drawn in SVG.
+COLOUR and TYPE: white chart paper, deep chart ink, chart-magenta accent, true port red / starboard green; Barlow + Barlow Condensed.
+LAYOUT: sticky top bar with grade + tabs; each tab a working tool that opens ready to use; stacks to one column under 600px.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07121c);--ink:light-dark(#0f1b27,#e3ecf4);--mute:light-dark(#566879,#93a7ba);
+--line:light-dark(#d3dee8,#1d3144);--card:light-dark(#ffffff,#0b1a27);--soft:light-dark(#f3f8fc,#0d1f2e);
+--sea:light-dark(#dcedf8,#0b2134);--sea2:light-dark(#b3d6ee,#14354f);--mag:light-dark(#a8135f,#ff70ba);
+--port:light-dark(#c62f2a,#ff6b63);--stbd:light-dark(#127a3e,#45d98a);--warn:light-dark(#8a5a00,#ffcf5c);
+--okbg:light-dark(#e6f5ec,#0f2f20);--onmag:light-dark(#fff,#1b0712);--nobg:light-dark(#fbe9e8,#3a1514)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(26px,3.4vw,34px)}h3{font-size:21px;font-weight:600}
+p{margin:.5em 0}a{color:var(--mag)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar1{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand b{font:700 24px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.brand small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
+.gsel{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;font-size:16px;max-width:52vw}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;color:var(--mute);padding:9px 13px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+.tabs a:hover{color:var(--ink);background:var(--soft)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+
+/* views */
+.view{padding-bottom:64px}
+.band{padding-block:clamp(22px,3.6vw,48px)}
+.chart{background:var(--sea);background-image:linear-gradient(var(--sea2) 1px,transparent 1px),linear-gradient(90deg,var(--sea2) 1px,transparent 1px);background-size:100% 64px,64px 100%;background-position:0 -1px,-1px 0;border-bottom:1px solid var(--line)}
+.vhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 16px}
+.vhead p{color:var(--mute);margin:6px 0 0;max-width:62ch}
+.muted{color:var(--mute)}.small{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,40px);align-items:center}
+.count{display:flex;align-items:baseline;gap:10px;margin:10px 0 4px}
+.count strong{font:700 clamp(56px,8vw,84px)/.9 "Barlow Condensed",sans-serif;color:var(--mag)}
+.count span{font-size:18px;font-weight:600}
+.hero .lead{font-size:17px;max-width:46ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.mag{background:var(--mag);color:var(--onmag);border-color:var(--mag)}
+.btn.sm{min-height:40px;padding:0 12px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:default}
+.scene{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#050b12;box-shadow:0 18px 40px -22px #0008}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene .cap{position:absolute;left:12px;bottom:10px;right:12px;color:#cfe0ee;font-size:14px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.scene.day{background:#cfe6f5}
+a.scene{display:block;text-decoration:none}
+
+/* home blocks */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px)}
+.ready{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.ring{width:96px;height:96px;flex:none}
+.ring text{font:700 26px "Barlow Condensed",sans-serif;fill:var(--ink)}
+.tbars{display:grid;gap:6px}
+.tbar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:5px 6px;border-radius:8px;font-size:15px}
+.tbar:hover{background:var(--soft)}
+.tbar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--stbd);border-radius:99px}
+.meter i.lo{background:var(--port)}.meter i.mid{background:var(--warn)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mode{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.mode:hover{border-color:var(--ink)}
+.mode b{font:600 20px "Barlow Condensed",sans-serif;display:block}
+.mode span{color:var(--mute);font-size:15px}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.plan li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:10px 8px;border-radius:10px}
+.plan li>b{font:600 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+.plan li.now{background:var(--sea);outline:2px solid var(--mag)}
+.plan li.past{opacity:.5}
+.field{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.field input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);font-size:16px}
+
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:15px;font-weight:600;min-height:40px}
+.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:var(--onmag)}
+
+/* question card */
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+.qcard{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,26px);background:var(--card)}
+.qmeta{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px;font-weight:600;margin-bottom:8px}
+.qtext{font:600 clamp(21px,2.4vw,25px)/1.25 Barlow,sans-serif;margin:6px 0 16px;text-wrap:pretty}
+.media{margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-height:52px;font-size:17px;line-height:1.3}
+.opt b{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font-size:15px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--stbd);background:var(--okbg)}
+.opt.ok b{background:var(--stbd);color:#fff}
+.opt.no{border-color:var(--port);background:var(--nobg)}
+.opt.no b{background:var(--port);color:#fff}
+.opt.sel{border-color:var(--mag)}
+.after{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.after .verdict{font-weight:700;font-size:18px}
+.after .verdict.y{color:var(--stbd)}.after .verdict.n{color:var(--port)}
+.after .row{margin-top:10px}
+.side{display:grid;gap:12px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{font:700 30px/1 "Barlow Condensed",sans-serif;display:block}
+.stat span{color:var(--mute);font-size:14px}
+.kbd{font-size:13px;color:var(--mute)}
+.pattern{font-size:26px;letter-spacing:4px;font-weight:700}
+.pbar{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:0 0 14px}
+.pbar i{display:block;height:100%;background:var(--mag)}
+
+/* sound player */
+.horn{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px;border-radius:14px;background:var(--sea);margin-bottom:6px}
+.play{width:64px;height:64px;border-radius:50%;border:0;background:var(--mag);color:var(--onmag);display:grid;place-items:center;flex:none}
+.play svg{width:26px;height:26px}
+.wave{display:flex;gap:4px;align-items:center;height:28px}
+.wave i{display:block;height:14px;border-radius:4px;background:var(--ink);opacity:.25}
+.wave i.on{opacity:1;background:var(--mag)}
+
+/* buoy */
+.buoybox{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.buoy{width:min(300px,80vw);aspect-ratio:300/340;border-radius:16px;overflow:hidden}
+.buoy svg{width:100%;height:100%;display:block}
+
+/* exam */
+.secrow{display:grid;grid-template-columns:minmax(0,1fr) 5em 5em;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.secrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--stbd);font-weight:700}.fail{color:var(--port);font-weight:700}
+.big{font:700 clamp(44px,7vw,72px)/1 "Barlow Condensed",sans-serif}
+.review{display:grid;gap:10px;margin-top:16px}
+.review div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.review b{display:block}
+.copybox{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft);font-size:15px}
+
+/* crew */
+.players{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.player{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font-weight:600}
+.player button{border:0;background:var(--soft);border-radius:50%;width:32px;height:32px}
+.turn{font:700 clamp(30px,4vw,42px)/1 "Barlow Condensed",sans-serif;margin:4px 0 12px}
+.board{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.board li{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:8px;padding:8px 10px;border-radius:10px;background:var(--soft);font-weight:600}
+.board li.me{outline:2px solid var(--mag)}
+.board li span:last-child{font-variant-numeric:tabular-nums}
+
+/* notes */
+.ntoc{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin}
+.ntoc a{flex:none;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--ink);font-size:15px;font-weight:600}
+.note{border-top:1px solid var(--line);padding:22px 0}
+.note h2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.note ul{padding-left:1.2em;margin:.4em 0}.note li{margin:.3em 0;max-width:75ch}
+.hook{background:var(--sea);border-radius:10px;padding:10px 14px;font-style:italic;max-width:75ch}
+.t{border-collapse:collapse;margin:10px 0 14px;width:100%;max-width:760px;font-size:15px}
+.t th,.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.t th{font-size:13px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.foot{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media(max-width:900px){.qwrap{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .brand small{display:none}.brand b{font-size:21px}.brand svg{width:30px;height:30px}
+ .tbar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.8em;font-size:14px}
+ .side{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat b{font-size:24px}.stat{padding:10px}
+ .opt{font-size:16px}
+ .plan li{grid-template-columns:4.6em minmax(0,1fr)}
+ .t{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="bar1">
+<a class="brand" href="#home" aria-label="Skipper Cram home"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f1b27"/><circle cx="16" cy="9" r="3.2" fill="#fff8e6"/><circle cx="9" cy="21" r="3.2" fill="#36ff8f"/><circle cx="23" cy="21" r="3.2" fill="#ff3b30"/></svg><span><b>Skipper Cram</b><small>SAMSA small vessel CoC</small></span></a>
+<label class="sr" for="grade">Your grade</label><select id="grade" class="gsel"></select>
+</div>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</div></header>
+<main id="main"><div class="wrap band"><p>Loading the question bank…</p></div></main>
+<footer class="foot"><div class="wrap">
+<p><span id="qcount"></span> questions plus generated night-light, day-shape, sound and buoy drills. Checked against the Merchant Shipping (National Small Vessel Safety) Regulations 2007 (as amended 2008), SAMSA Marine Notice 13 of 2011 and the International Regulations for Preventing Collisions at Sea. Draft replacement regulations were published for comment in 2025. If your course book or examiner says something different, go with them.</p>
+<p>Progress is saved on this device only. <button class="btn sm" type="button" id="reset">Reset my progress</button></p>
+</div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+/* Question bank. Row: [topic, grade-tag, question, [correct, wrong, wrong, wrong], explanation]
+   grade-tag: all | sea (E and up, not inland) | C (C and up) | B (B and up) | coastal | inland */
+const TOPICS = {
+  rules:  {name:"Rules of the road", sec:2},
+  lights: {name:"Lights & shapes", sec:2},
+  sound:  {name:"Sound signals", sec:2},
+  buoy:   {name:"Buoyage", sec:1},
+  nav:    {name:"Navigation & chartwork", sec:1},
+  tide:   {name:"Tides", sec:1},
+  wx:     {name:"Weather", sec:2},
+  emerg:  {name:"Emergencies & radio", sec:2},
+  sea:    {name:"Seamanship", sec:2},
+  tech:   {name:"Engines & stability", sec:3},
+  law:    {name:"Law & safety gear", sec:3},
+  aid:    {name:"First aid", sec:4}
+};
+const SECTIONS = {
+  1:{name:"Navigation & chartwork", weight:0.40, pass:60},
+  2:{name:"Rules, emergencies, seamanship & weather", weight:0.40, pass:60},
+  3:{name:"Power, law & naval architecture", weight:0.20, pass:50},
+  4:{name:"Elementary first aid", pass:60}
+};
+
+const BANK = [
+/* ---------- RULES OF THE ROAD ---------- */
+["rules","all","Two power-driven vessels are crossing with risk of collision. Which one must give way?",["The one that has the other on her own starboard side","The one that has the other on her own port side","The faster of the two","The larger of the two"],"Rule 15. If she is on your starboard (right) side, you give way, and you must avoid crossing ahead of her."],
+["rules","all","Two power-driven vessels meet head-on. What must they do?",["Both alter course to starboard and pass port to port","Both alter course to port and pass starboard to starboard","The smaller vessel stops and waits","The vessel on the left gives way"],"Rule 14. Both turn right, so each passes the other on its port (red) side."],
+["rules","all","When are you legally an 'overtaking vessel'?",["When you come up on her from more than 22.5° abaft her beam","Whenever you are faster than her","Only when within 100 m of her stern","Whenever you approach from anywhere aft of her bow"],"Rule 13. From that angle, at night, you would see only her sternlight and neither sidelight."],
+["rules","all","Your powerboat is overtaking a sailing yacht. Who keeps clear?",["You do: an overtaking vessel always keeps clear","The yacht, because you are faster","Whoever has the other on her starboard side","Neither; both hold course and speed"],"Rule 13 overrides the normal pecking order. Any vessel overtaking any other keeps out of the way, even a power boat overtaking a sailing boat."],
+["rules","all","You are not sure whether you are overtaking or crossing. You should…",["Assume you are overtaking and keep clear","Assume you are crossing and stand on","Sound five short blasts and stand on","Assume the other vessel will give way"],"Rule 13(c). When in doubt, assume you are overtaking and act as the give-way vessel."],
+["rules","all","What is the stand-on vessel's first duty?",["Keep her course and speed","Slow down to let the other vessel pass","Alter to starboard immediately","Sound one prolonged blast"],"Rule 17(a). Holding course and speed makes you predictable so the give-way vessel can plan her action."],
+["rules","all","As the stand-on vessel, when MUST you take action yourself?",["When collision can no longer be avoided by the give-way vessel alone","As soon as the other vessel is in sight","Never; the stand-on vessel may not alter","Only after making radio contact"],"Rule 17(b). You MAY act once it is clear she is not giving way, and you MUST act when collision can't be avoided by her action alone."],
+["rules","C","As stand-on power-driven vessel in a crossing situation, if you have to act, what should you avoid?",["Altering course to port for a vessel on your own port side","Altering course to starboard","Reducing speed","Sounding your whistle"],"Rule 17(c). Turning to port towards a give-way vessel that finally turns to starboard is how collisions happen."],
+["rules","all","How should a give-way vessel take action?",["Early and substantial, so the other vessel can clearly see it","With a series of small course changes","At the last moment, to avoid confusing the other vessel","By changing speed only, never course"],"Rules 8 and 16. Make it big and make it early. Small nibbles of course change are not visible on radar or by eye."],
+["rules","all","How can you tell that risk of collision exists with an approaching vessel?",["Her compass bearing does not appreciably change as she gets closer","Her bearing changes quickly","She is showing a sternlight","She is slower than you"],"Rule 7. Steady bearing plus closing range means collision course. Even with a changing bearing, risk can exist with a very large ship or at close range."],
+["rules","all","Who must keep a proper lookout?",["Every vessel, at all times, by sight, hearing and all available means","Only vessels over 12 m","Only at night or in fog","Only the give-way vessel"],"Rule 5. Lookout is the most basic duty, and many small-boat collisions happen because nobody was watching."],
+["rules","all","Which of these is NOT a factor for deciding a safe speed?",["The colour of your hull","The state of visibility","The density of traffic","Wind, sea and current"],"Rule 6 lists visibility, traffic, manoeuvrability, background lights at night, wind/sea/current, and draught versus depth."],
+["rules","all","In a narrow channel, which side should you keep to?",["As close to the starboard-side outer limit as is safe","The middle of the channel","The port side, to see oncoming traffic","Whichever side is deepest"],"Rule 9(a). Keep right, like a road, so oncoming traffic passes port to port."],
+["rules","all","In a narrow channel, a vessel under 20 m must not…",["Impede a vessel that can only navigate safely inside the channel","Use her engine","Overtake any other vessel","Sound any signals"],"Rule 9(b). A ship in a harbour channel has nowhere else to go. Small craft keep out of her way."],
+["rules","C","How do you cross a traffic separation scheme?",["On a heading as close as practicable to right angles to the traffic flow","At a shallow angle, following the traffic","Diagonally through the separation zone","Only at night when traffic is lighter"],"Rule 10(c). Crossing at right angles gets you across fastest and shows ships clearly what you are doing."],
+["rules","all","Two sailing vessels on different tacks are converging. Who gives way?",["The one on port tack (wind coming over her port side)","The one on starboard tack","The one to windward","The larger yacht"],"Rule 12(a)(i). Port tack gives way to starboard tack."],
+["rules","all","Two sailing vessels on the same tack are converging. Who gives way?",["The windward vessel","The leeward vessel","The faster vessel","The one on the left"],"Rule 12(a)(ii). The boat upwind keeps clear of the one downwind."],
+["rules","all","A yacht with sails up AND her engine running is legally a…",["Power-driven vessel","Sailing vessel","Vessel restricted in her ability to manoeuvre","Vessel not under command"],"Rule 3(c). If the engine is propelling her, she is power-driven. By day she should show a cone, point down."],
+["rules","all","Your power-driven ski-boat and a sailing vessel are converging (you are not overtaking). Who gives way?",["You do","The sailing vessel","Whoever has the other on her port side","Neither"],"Rule 18(a). Power gives way to sail, unless the sailing vessel is overtaking you."],
+["rules","all","A sailing vessel must keep out of the way of which of these?",["A vessel engaged in fishing with nets or trawls","A power-driven ski-boat","A rowing boat","A jet ski"],"Rule 18(b). Sail gives way to NUC, RAM and vessels engaged in fishing."],
+["rules","all","Which vessel sits at the TOP of the pecking order (everyone else keeps clear)?",["A vessel not under command","A vessel engaged in fishing","A sailing vessel","A power-driven vessel"],"Rule 18. Order: NUC and RAM, then constrained by draught, fishing, sailing, power. Memory hook: 'Nobody Really Cares For Slow Powerboats'."],
+["rules","all","Your mate is trolling lines for gamefish. Is he a 'vessel engaged in fishing' with right of way?",["No. Trolling lines don't restrict manoeuvrability","Yes, any vessel fishing has right of way","Yes, but only when anchored","Only if he shows a basket"],"Rule 3(d). Only nets, lines or trawls that restrict manoeuvrability count. A ski-boat trolling is just a power-driven vessel."],
+["rules","all","What does 'underway' mean in the rules?",["Not at anchor, not made fast to the shore, and not aground","Moving through the water at more than 1 knot","Engine running","Under sail only"],"Rule 3(i). A boat drifting with the engine off is still underway."],
+["rules","all","What does 'making way' mean?",["Underway and actually moving through the water","Underway, whether moving or not","At anchor but drifting","Showing navigation lights"],"Making way means moving through the water. A drifting boat is underway but not making way, which matters for fog signals."],
+["rules","all","May you ever depart from the rules?",["Yes, when necessary to avoid immediate danger","Never","Only if the other vessel agrees by radio","Only commercial vessels may"],"Rule 2(b). Good seamanship comes first. The rules never excuse you for causing a collision by following them blindly."],
+["rules","C","In fog you hear a fog signal apparently forward of your beam. Unless you know there is no risk of collision, you must…",["Reduce to the minimum speed to keep steering, and take all way off if needed","Speed up to clear the area","Alter course to port","Sound five short blasts and carry on"],"Rule 19(e). You can't tell where she is from sound alone, so slow right down until the danger is over."],
+["rules","B","In fog, a vessel detected by radar alone is forward of your beam (not being overtaken). Avoid…",["Altering course to port","Altering course to starboard","Reducing speed","Sounding fog signals"],"Rule 19(d). Turning to port towards a vessel ahead is the classic radar-assisted collision."],
+["rules","C","A 'vessel constrained by her draught' is…",["A power-driven vessel severely restricted by the available depth in her ability to deviate from her course","Any ship larger than 50 m","A vessel aground","A trawler with her gear down"],"Rule 3(h). Think of a loaded tanker in a dredged channel. Don't impede her."],
+["rules","all","A vessel 'restricted in her ability to manoeuvre' (RAM) is one that…",["Is limited by the nature of her work, e.g. dredging, laying cable or supporting divers","Has engine failure","Is heavily laden","Is being towed"],"Rule 3(g). RAM is about the job she is doing. Engine or steering failure is NUC."],
+["rules","all","'Not under command' (NUC) means a vessel that…",["Can't manoeuvre as required because of an exceptional circumstance, e.g. steering or engine failure","Has nobody at the helm","Has no VHF radio","Is at anchor"],"Rule 3(f). If your engine dies offshore and you drift, you are effectively NUC."],
+["rules","all","A power-driven vessel and a vessel engaged in fishing (nets) are converging. Who keeps clear?",["The power-driven vessel","The fishing vessel","Whoever is on the port side","The larger vessel"],"Rule 18(a). Power keeps clear of fishing, sailing, NUC and RAM vessels."],
+["rules","C","A vessel engaged in fishing must, as far as possible, keep out of the way of…",["Vessels not under command and vessels restricted in their ability to manoeuvre","Sailing vessels","Power-driven vessels","All other vessels"],"Rule 18(c). Only NUC and RAM are above fishing vessels."],
+["rules","all","A large ship is coming up a narrow harbour channel and you are in a 6 m ski-boat. Best action?",["Get out of her way early. She can't stop or turn like you can","Hold course: power vessels are equal","Cross ahead quickly to show your intention","Stop in the channel and let her steer around you"],"Rule 9, and common sense. Ships need kilometres to stop and the bridge may not even see you close under the bow."],
+["rules","sea","Where do the collision regulations (COLREGs) apply?",["On the high seas and all waters connected to them that seagoing vessels can navigate","Only to vessels over 12 m","Only to commercial vessels","Only outside harbours"],"Rule 1. They apply to every vessel, including your ski-boat, harbour or sea."],
+
+/* ---------- LIGHTS & SHAPES ---------- */
+["lights","all","What arc does a masthead light show?",["225°: from dead ahead to 22.5° abaft the beam on each side","360°","135°","112.5°"],"Rule 21(a). White, forward-facing. You can't see it from astern."],
+["lights","all","What arc does each sidelight show?",["112.5°: from dead ahead to 22.5° abaft the beam on its own side","225°","135°","180°"],"Rule 21(b). Green to starboard, red to port."],
+["lights","all","What arc does the sternlight show?",["135°: 67.5° each side of dead astern","112.5°","225°","360°"],"Rule 21(c). Masthead plus sternlight cover 360° between them."],
+["lights","all","What colour is the starboard sidelight?",["Green","Red","White","Yellow"],"Port is red (and port wine is red); starboard is green."],
+["lights","all","All-round green over white lights mean…",["A vessel trawling","A vessel fishing (not trawling)","A pilot vessel on duty","A vessel at anchor"],"Rule 26(b). 'Green over white, trawling at night.'"],
+["lights","all","All-round red over white lights mean…",["A vessel fishing, other than trawling","A vessel trawling","A pilot vessel on duty","A vessel aground"],"Rule 26(c). 'Red over white, fishing at night.'"],
+["lights","all","All-round white over red lights mean…",["A pilot vessel on duty","A vessel fishing","A vessel not under command","A vessel towing"],"Rule 29. 'White over red, pilot ahead.'"],
+["lights","all","Two all-round red lights in a vertical line mean…",["A vessel not under command","A vessel aground","A vessel restricted in her ability to manoeuvre","A vessel constrained by her draught"],"Rule 27(a). 'Red over red, the captain is dead.' Keep well clear."],
+["lights","all","All-round red, white, red in a vertical line mean…",["A vessel restricted in her ability to manoeuvre","A vessel not under command","A pilot vessel","A vessel fishing"],"Rule 27(b). Red-white-red: she's restricted, steer clear."],
+["lights","C","Three all-round red lights in a vertical line mean…",["A vessel constrained by her draught","A vessel aground","A vessel not under command","A vessel towing"],"Rule 28. By day she may show a black cylinder."],
+["lights","all","Two all-round red lights plus anchor light(s) mean…",["A vessel aground","A vessel not under command and making way","A vessel constrained by her draught","A pilot vessel at anchor"],"Rule 30(d). By day: three black balls in a vertical line."],
+["lights","all","A yellow light above the white sternlight means…",["The vessel is towing","The vessel is a hovercraft","The vessel is a pilot","The vessel is fishing"],"Rule 24. That yellow 'towing light' has the same arc as the sternlight. Never pass between a tug and her tow."],
+["lights","all","Two white masthead lights in a vertical line (plus sidelights) on a power-driven vessel mean…",["She is towing, with a tow of 200 m or less","She is over 50 m long","She is at anchor","She is a pilot vessel"],"Rule 24(a). Three in a vertical line means the tow is longer than 200 m."],
+["lights","all","A power-driven vessel under 12 m may show, instead of a masthead light and sternlight…",["An all-round white light (plus sidelights)","A yellow flashing light","Red over green all-round lights","No lights at all"],"Rule 23(d)(i). Most ski-boats use this: an all-round white on a pole plus a bi-colour sidelight."],
+["lights","all","A sailing vessel under 20 m may combine her sidelights and sternlight in…",["One tricolour lantern at or near the masthead","An all-round white light","Red over green all-round lights","A yellow flashing light"],"Rule 25(b). Only when sailing, not when motoring."],
+["lights","C","All-round red over green at the masthead mean…",["A sailing vessel underway (optional extra lights)","A pilot vessel","A vessel trawling","A vessel not under command"],"Rule 25(c). 'Red over green, sailing machine.' Never combined with a tricolour."],
+["lights","all","Day shape: one black ball in the fore part of the vessel means…",["At anchor","Not under command","Aground","Fishing"],"Rule 30(a)."],
+["lights","all","Day shape: two black balls in a vertical line mean…",["Not under command","At anchor","Aground","Restricted in her ability to manoeuvre"],"Rule 27(a). Same idea as two red lights."],
+["lights","all","Day shapes ball, diamond, ball in a vertical line mean…",["Restricted in her ability to manoeuvre","Not under command","Towing more than 200 m","Fishing"],"Rule 27(b). Matches the red-white-red lights."],
+["lights","C","Day shape: a black cylinder means…",["Constrained by her draught","At anchor","Aground","Motor-sailing"],"Rule 28."],
+["lights","all","Day shapes: three black balls in a vertical line mean…",["Aground","Not under command","Restricted in her ability to manoeuvre","At anchor in a channel"],"Rule 30(d)."],
+["lights","all","Day shape: two cones with their points together (an hourglass) means…",["Engaged in fishing","Motor-sailing","Towing","Restricted in her ability to manoeuvre"],"Rule 26. A vessel under 20 m may show a basket instead."],
+["lights","all","Day shape: a single cone, point down, in the fore part means…",["A sailing vessel also using her engine","A vessel at anchor","A vessel fishing","A vessel towing"],"Rule 25(e). She is legally power-driven."],
+["lights","C","Day shape: a black diamond means…",["Towing (or being towed) where the tow is longer than 200 m","At anchor","Aground","Diving operations"],"Rule 24."],
+["lights","all","A rigid blue-and-white flag 'A', at least 1 m high, on a small boat means…",["Divers down. Keep well clear and go slow","She is at anchor","She is fishing","She wants a pilot"],"Rule 27(e). Common on SA dive boats. Give a wide berth and watch for bubbles."],
+["lights","C","A power-driven vessel of 50 m or more shows two masthead lights. Which one is higher?",["The aft one","The forward one","They are level","It depends on her cargo"],"Rule 23(a). When the two are exactly in line one above the other, she is heading straight at you."],
+["lights","C","Required visibility of a masthead light on a vessel under 12 m?",["2 nautical miles","1 nautical mile","3 nautical miles","6 nautical miles"],"Rule 22(d). Sidelights: 1 nm. Sternlight and all-round lights: 2 nm."],
+["lights","B","Required visibility of a masthead light on a vessel of 50 m or more?",["6 nautical miles","3 nautical miles","2 nautical miles","10 nautical miles"],"Rule 22(a)."],
+["lights","all","When must navigation lights be shown?",["From sunset to sunrise, and in restricted visibility","Only when completely dark","Only at sea, not in harbour","Only when other vessels are near"],"Rule 20. Day skippers get caught out by fog and by late returns at sunset."],
+["lights","all","Directly astern of a power-driven vessel at night, what do you see?",["Her white sternlight (plus any all-round lights)","Her masthead and sternlight","Her red and green sidelights","Nothing"],"The masthead light and sidelights don't show aft, so from astern you see only the sternlight."],
+["lights","all","At night you see a red sidelight with a white masthead light above it on your starboard bow, bearing steady. You are power-driven. What do you do?",["You give way: alter to starboard and pass astern of her","Stand on","Alter to port","Speed up and cross ahead"],"'If to starboard red appear, 'tis your duty to keep clear.' She is crossing from your right, so Rule 15 says you give way."],
+["lights","all","You see a green sidelight and a masthead light on your port bow, bearing steady. You are power-driven. What do you do?",["Stand on: hold course and speed, watch her, and be ready to act","Give way by turning to port","Stop immediately","Alter sharply to starboard now"],"She has you on her starboard side, so she must give way. Stand on (Rule 17) but watch closely."],
+["lights","all","Dead ahead you see a red AND a green sidelight but no white masthead light. What is it?",["A sailing vessel heading towards you","A power-driven vessel at anchor","A vessel being towed away from you","A pilot vessel"],"Sails show sidelights and a sternlight only, no masthead light. If you are power-driven, you give way."],
+["lights","all","What lights does an anchored vessel under 50 m show?",["One all-round white light where it can best be seen","Two all-round red lights","Red and green sidelights","A yellow flashing light"],"Rule 30(b). Vessels of 50 m or more show two: higher forward, lower aft."],
+["lights","C","A dredger shows two all-round green lights in a vertical line on one side. That side is…",["The side where it is safe to pass","The obstructed side","Where her anchor is","Where divers are working"],"Rule 27(d). Two reds mark the obstructed side, two greens the safe side. By day: two balls (obstruction) and two diamonds (safe)."],
+["lights","all","What lights does a vessel being towed show?",["Sidelights and a sternlight (no masthead light)","Two masthead lights","A yellow towing light","Two all-round red lights"],"Rule 24(e)."],
+
+/* ---------- SOUND SIGNALS ---------- */
+["sound","all","Vessels in sight of each other. One short blast means…",["I am altering my course to starboard","I am altering my course to port","I am operating astern propulsion","I doubt your intentions"],"Rule 34(a). 1-2-3 = right, left, reverse."],
+["sound","all","Vessels in sight of each other. Two short blasts mean…",["I am altering my course to port","I am altering my course to starboard","I am operating astern propulsion","I intend to overtake"],"Rule 34(a)."],
+["sound","all","Vessels in sight of each other. Three short blasts mean…",["I am operating astern propulsion","I am altering course to port","I am at anchor","I am aground"],"Rule 34(a). Engines going astern, which is not necessarily the same as moving backwards yet."],
+["sound","all","Five or more short, rapid blasts mean…",["I don't understand your intentions or doubt you are taking enough action","I am in distress","I am altering course to starboard","I am about to overtake"],"Rule 34(d). The 'wake up!' signal, which can also be given as five short flashes."],
+["sound","all","How long is a 'short blast'?",["About 1 second","About 3 seconds","4 to 6 seconds","Half a second"],"Rule 32. A prolonged blast lasts 4 to 6 seconds."],
+["sound","all","How long is a 'prolonged blast'?",["4 to 6 seconds","About 1 second","About 2 seconds","At least 10 seconds"],"Rule 32."],
+["sound","all","In fog: one prolonged blast at intervals of not more than 2 minutes means…",["A power-driven vessel making way","A power-driven vessel underway but stopped","A sailing vessel","A vessel at anchor"],"Rule 35(a)."],
+["sound","all","In fog: two prolonged blasts at intervals of not more than 2 minutes mean…",["A power-driven vessel underway but not making way","A power-driven vessel making way","A vessel aground","A vessel being towed"],"Rule 35(b). Stopped and drifting."],
+["sound","all","In fog: one prolonged followed by two short blasts means…",["A sailing, fishing, NUC, RAM or towing vessel (or one constrained by draught)","A power-driven vessel stopped","A vessel at anchor","A pilot vessel"],"Rule 35(c). The catch-all signal for 'special' vessels."],
+["sound","C","In fog: one prolonged followed by three short blasts means…",["A manned vessel being towed","A vessel aground","A vessel at anchor","A sailing vessel"],"Rule 35(e). Given straight after the towing vessel's signal where possible."],
+["sound","all","In fog: rapid ringing of a bell for about 5 seconds every minute means…",["A vessel at anchor","A vessel aground","A vessel not under command","A vessel fishing"],"Rule 35(g)."],
+["sound","C","In fog: three separate bell strokes, rapid ringing, then three separate strokes mean…",["A vessel aground","A vessel at anchor","A vessel restricted in her ability to manoeuvre","A vessel being towed"],"Rule 35(h)."],
+["sound","all","Approaching a bend in a channel where you can't see oncoming vessels, you sound…",["One prolonged blast","Two short blasts","Five short blasts","One short, one prolonged, one short"],"Rule 34(e). Any vessel around the bend that hears it answers with one prolonged blast."],
+["sound","C","In a narrow channel: two prolonged and one short blast mean…",["I intend to overtake you on your starboard side","I intend to overtake you on your port side","I agree to be overtaken","I am altering course to port"],"Rule 34(c)(i)."],
+["sound","C","In a narrow channel: two prolonged and two short blasts mean…",["I intend to overtake you on your port side","I intend to overtake you on your starboard side","I agree to be overtaken","I am aground"],"Rule 34(c)(i)."],
+["sound","C","Prolonged, short, prolonged, short (Morse 'C') in a narrow channel means…",["Agreement to being overtaken","I doubt your intentions","I am altering course to starboard","Keep clear, I am RAM"],"Rule 34(c)(ii)."],
+["sound","all","Your ski-boat is under 12 m and has no proper whistle. In fog you must…",["Make some other efficient sound signal at intervals of not more than 2 minutes","Make no signals; boats under 12 m are exempt","Use only your VHF","Flash your navigation lights"],"Rules 33 and 35(j). You're not obliged to give the full signals, but you must make an efficient sound. Carry a horn."],
+["sound","all","When are manoeuvring signals (1, 2 or 3 short blasts) used?",["Only when vessels are in sight of one another","Only in fog","Only by vessels over 50 m","Only inside harbours"],"Rule 34. In fog, use the Rule 35 signals instead."],
+["sound","all","In fog, a sailing vessel underway sounds…",["One prolonged followed by two short blasts","One prolonged blast","Two prolonged blasts","Rapid ringing of a bell"],"Rule 35(c)."],
+["sound","B","In fog, an anchored vessel may also sound one short, one prolonged and one short blast to…",["Warn an approaching vessel of her position and the risk of collision","Signal that she is about to weigh anchor","Show that she is aground","Ask for a pilot"],"Rule 35(g)."],
+
+/* ---------- BUOYAGE ---------- */
+["buoy","all","Which IALA buoyage region does South Africa use?",["Region A","Region B","Region C","Both A and B depending on the port"],"South Africa is IALA Region A, the same as Europe and Africa. The Americas, Japan, Korea and the Philippines use Region B."],
+["buoy","all","In Region A, what does a port-hand lateral mark look like?",["Red, can-shaped, with a red can topmark","Green, cone-shaped, with a green cone topmark","Red with a green band","Yellow, with an X topmark"],"Red can topmark. Its light (if any) is red."],
+["buoy","all","In Region A, what does a starboard-hand lateral mark look like?",["Green, cone-shaped, with a green cone (point up) topmark","Red, can-shaped","Black and yellow","Red and white stripes"],"Its light (if any) is green."],
+["buoy","all","Entering a harbour from seaward, you keep the red marks on your…",["Port side (left)","Starboard side (right)","Either side","Bow"],"Direction of buoyage is from seaward into harbour. Red to port coming in: 'is there any red PORT left?'"],
+["buoy","all","Leaving harbour for the open sea, where are the red marks?",["On your starboard side","On your port side","Dead ahead","They don't apply when leaving"],"Everything reverses when you go out."],
+["buoy","all","An American friend says 'red right returning'. In South Africa that is…",["Wrong. It's IALA B. Here you keep red to port coming in","Correct everywhere in the world","Correct only at night","Correct only for cardinal marks"],"A classic exam trap. Region A (SA) is the opposite of the US system."],
+["buoy","all","How is the direction of buoyage normally decided?",["Entering a harbour, river or estuary from seaward","Always heading north","Always with the current","Leaving harbour towards the sea"],"Where it isn't obvious, the chart shows the direction with a magenta arrow."],
+["buoy","all","A north cardinal mark has which topmark?",["Two black cones, both pointing up","Two black cones, both pointing down","Two cones base to base","Two cones point to point"],"Cones point to where the black is. North: points up, black on top (black over yellow)."],
+["buoy","all","A south cardinal mark has which topmark and colours?",["Two cones pointing down; yellow over black","Two cones pointing up; black over yellow","Cones base to base; black-yellow-black","Cones point to point; yellow-black-yellow"],"Points down, so the black is at the bottom."],
+["buoy","all","An east cardinal mark has which topmark and colours?",["Cones base to base (pointing away); black-yellow-black","Cones point to point; yellow-black-yellow","Both cones up; black over yellow","Both cones down; yellow over black"],"Points out to both ends, so black at both ends. Looks a bit like an 'egg'."],
+["buoy","all","A west cardinal mark has which topmark and colours?",["Cones point to point (wineglass); yellow-black-yellow","Cones base to base; black-yellow-black","Both cones up; black over yellow","Both cones down; yellow over black"],"Points to the middle, so black band in the middle. The topmark looks like a 'W' on its side or a wineglass."],
+["buoy","all","You see a north cardinal mark. Where is the safe water?",["To the north of the mark","To the south of the mark","Anywhere around it","To the east"],"A cardinal is named after the side you pass on. The danger lies to the south."],
+["buoy","all","What colour is the light on a cardinal mark?",["White","Yellow","Red or green","Blue"],"Cardinals always show white quick or very quick flashes."],
+["buoy","all","How many flashes in each group does a west cardinal light show?",["9","3","6","Continuous"],"Clock face: east 3 o'clock = 3, south 6 = 6 (+ long flash), west 9 = 9, north = continuous."],
+["buoy","all","How many flashes does an east cardinal light show in each group?",["3","9","6","1"],"Q(3) every 10 s or VQ(3) every 5 s."],
+["buoy","all","A light 'Q(6)+LFl 15s' is a…",["South cardinal","West cardinal","East cardinal","Isolated danger mark"],"The long flash after the six is there so you don't confuse 6 with 3 or 9."],
+["buoy","all","A continuous quick or very quick white light marks a…",["North cardinal","South cardinal","Safe water mark","Special mark"],"North flashes continuously."],
+["buoy","all","An isolated danger mark looks like…",["Black with red bands, with two black balls as topmark","Red and white vertical stripes with one red ball","Yellow with an X","Green with a red band"],"It sits on a small danger with navigable water all around it. Light: white Fl(2). Don't pass too close."],
+["buoy","all","A safe water mark looks like…",["Red and white vertical stripes with a single red ball topmark","Black with red bands and two black balls","Yellow with an X topmark","Blue and yellow vertical stripes"],"Navigable water all round, e.g. a landfall or mid-channel mark. White light: Iso, Oc, LFl 10s or Morse 'A'."],
+["buoy","all","A yellow mark with a yellow X topmark is a…",["Special mark (e.g. outfall, cable, exercise or recreation zone)","Isolated danger mark","Port-hand mark","Emergency wreck mark"],"Not mainly for navigation. Check the chart to see what it marks. Light is yellow."],
+["buoy","all","Blue and yellow vertical stripes with a yellow upright cross topmark mark…",["A new wreck that isn't on charts yet","A diving area","A safe water channel","A cable crossing"],"The emergency wreck marking buoy. Its light alternates blue and yellow flashes."],
+["buoy","C","In Region A, a red mark with one broad green band, Fl(2+1) R, means…",["Preferred channel to starboard","Preferred channel to port","Isolated danger","Safe water"],"It's a modified port-hand mark: treat it as red (keep it to port), and the main channel continues to starboard."],
+["buoy","C","What light can a Region A port-hand mark show?",["Red, any rhythm except Fl(2+1)","White, quick flashing","Green, any rhythm","Yellow, any rhythm"],"Fl(2+1) is reserved for preferred-channel marks."],
+["buoy","all","A cardinal mark is named after…",["The side on which you should pass it","The side the danger is on","The direction of the current","The nearest town"],"A west cardinal: pass to the west of it."],
+["buoy","all","A light described as 'Fl(3) 10s' shows…",["Groups of 3 flashes, repeating every 10 seconds","3 seconds of light every 10 seconds","A flash every 3 seconds for 10 seconds","10 flashes every 3 seconds"],"The period is the time for one full cycle."],
+["buoy","C","'Q' on a chart means a light that is…",["Quick flashing, about 60 flashes a minute","Flashing every quarter minute","Steady (fixed)","Quarter light, quarter dark"],"Very quick (VQ) is about 120 a minute."],
+["buoy","C","'Iso' means a light with…",["Equal periods of light and dark","More light than dark","More dark than light","Two colours alternating"],"Isophase."],
+["buoy","C","'Oc' (occulting) means a light where…",["The light period is longer than the dark","The dark period is longer than the light","Light and dark are equal","It is always on"],"The opposite of flashing, where the light is shorter than the dark."],
+["buoy","C","'LFl' means…",["Long flash: a flash of at least 2 seconds","Light flashes left","Low flashing light","Large flare"],"Used on safe water marks (LFl 10s) and after the six flashes of a south cardinal."],
+["buoy","all","By day, which feature identifies a cardinal mark best from a distance?",["Its two-cone topmark","Its number","Its light","Its exact height"],"Learn the cone shapes and you can read cardinals instantly. The colours follow from them."],
+
+/* ---------- NAVIGATION ---------- */
+["nav","sea","One nautical mile is…",["1852 metres","1000 metres","1609 metres","2000 metres"],"Equal to one minute of latitude."],
+["nav","sea","One knot is…",["One nautical mile per hour","One kilometre per hour","One metre per second","One statute mile per hour"],"20 knots is about 37 km/h."],
+["nav","sea","On a chart, you measure distance using…",["The latitude scale on the side, level with where you are measuring","The longitude scale along the top or bottom","Any ruler and the chart's title scale","The compass rose"],"One minute of latitude equals 1 nm. Longitude minutes shrink away from the equator, so never use them."],
+["nav","sea","Latitude is measured…",["North or south of the equator, 0° to 90°","East or west of Greenwich, 0° to 180°","From the North Pole","From the nearest port"],"Gqeberha is around 34° South."],
+["nav","sea","Longitude is measured…",["East or west of the Greenwich meridian, 0° to 180°","North or south of the equator","From the date line","From true north"],"South Africa lies east of Greenwich."],
+["nav","C","Variation is…",["The angle between true north and magnetic north","Error caused by your boat's engine and electronics","The difference between two compasses","The change in heading caused by waves"],"Read it from the compass rose on the chart. It changes with place and slowly over the years."],
+["nav","C","Deviation is…",["Compass error caused by the boat's own magnetic fields; it changes with heading","The angle between true and magnetic north","The tidal stream's effect on your course","GPS error"],"Keep magnets, phones, speakers and tools away from the compass. Use a deviation card."],
+["nav","C","Converting a compass course to true: easterly error is…",["Added","Subtracted","Ignored","Doubled"],"CADET: Compass ADd East to get True. (So westerly is subtracted.)"],
+["nav","C","Compass 100°C, deviation 2°E, variation 25°W. What is the true course?",["077°T","127°T","123°T","073°T"],"100 + 2 (east, add) = 102°M. 102 − 25 (west, subtract) = 077°T."],
+["nav","C","True course 045°T with variation 25°W. What is the magnetic course?",["070°M","020°M","045°M","065°M"],"Going true to magnetic, you add West ('error West, compass best')."],
+["nav","sea","At 18 knots, how far do you go in 40 minutes?",["12 nm","7.2 nm","18 nm","24 nm"],"Distance = speed × time = 18 × 40/60 = 12 nm."],
+["nav","sea","Six-minute rule: at 20 knots, how far do you go in 6 minutes?",["2 nm","6 nm","1.2 nm","20 nm"],"6 minutes is a tenth of an hour, so divide the speed by 10."],
+["nav","sea","You need to cover 30 nm at 15 knots. How long will it take?",["2 hours","30 minutes","4 hours","1.5 hours"],"Time = distance ÷ speed."],
+["nav","C","A 'transit' is…",["Two charted objects in line, giving a very accurate position line","Any compass bearing","A route through a channel","The time to cross a bar"],"No compass error is involved, so it's the most reliable position line you can get."],
+["nav","C","For a good fix from two bearings, the angle between them should ideally be…",["About 90°","About 10°","About 180°","Exactly 45°"],"A narrow angle makes a small bearing error into a big position error."],
+["nav","B","Three bearings that don't meet at a point form a 'cocked hat'. You should…",["Treat it as uncertain and assume you're at the corner nearest danger","Take the centre and trust it","Ignore the third bearing","Use the largest bearing only"],"The bigger the triangle, the less reliable the fix."],
+["nav","B","A dead reckoning (DR) position uses…",["Course steered and distance run only","Course, distance and the tidal stream","GPS only","Bearings of two landmarks"],"An estimated position (EP) also allows for current/tidal stream and leeway."],
+["nav","coastal","'Set and drift' describe…",["The direction the current flows towards and how far it moves you","The wind direction and strength","Your heading and speed","Compass error"],"Set is the direction it flows towards; drift (rate) is distance or speed."],
+["nav","B","Leeway is…",["Sideways drift caused by the wind","Drift caused by the current","Compass error","Time lost while anchoring"],"Allow for it when the wind is on the beam."],
+["nav","C","Depths on a chart are measured from…",["Chart datum, close to the lowest astronomical tide","Mean sea level","High water springs","The seabed upward"],"So most of the time there's more water than charted, but never count on it near low water springs."],
+["nav","B","An underlined figure in a drying area of the chart is…",["A drying height above chart datum","A depth below chart datum","A spot height on land","A wreck depth"],"It shows how far that patch sticks up above chart datum at the lowest tides."],
+["nav","B","A clearing line or clearing bearing is…",["A line you stay on the safe side of to avoid a danger","The course to the harbour","A line where radio coverage starts","A line drawn between two buoys"],"For example: keep the lighthouse bearing more than 045°M to stay clear of a reef."],
+["nav","sea","Your GPS chartplotter shows your position. Good practice is to…",["Cross-check it against another method and keep a paper or backup position","Trust it completely","Switch off the compass to save power","Only check it when lost"],"Batteries die and plotters fail. Know roughly where you are at all times."],
+["nav","C","'Course over ground' (COG) is…",["Your actual track over the seabed, e.g. from GPS","The direction your bow points","The course you planned","The magnetic heading"],"Heading is where the bow points. Current and wind make the two differ."],
+["nav","C","The reciprocal of a 060° bearing is…",["240°","300°","120°","030°"],"Add or subtract 180°."],
+["nav","C","When using a hand-bearing compass, you should…",["Stand away from metal, engines and electronics","Hold it next to the steering compass","Use it inside the wheelhouse","Point it at the sun"],"Metal nearby will cause big errors."],
+["nav","coastal","On a chart, 'Fl G 5s 12m 5M' means…",["Green flash every 5 s, light 12 m above high water, 5 nm range","5 green flashes, 12 minutes apart, for 5 miles","Fixed green light, 5 m high, 12 nm range","Flashing light at 5 m depth"],"Characteristic, period, height (above MHWS) and nominal range."],
+["nav","coastal","On a night passage, how do you protect your night vision?",["Use only dim red light and allow about 20 to 30 minutes to adapt","Use a bright white torch","Look directly at bright lights to recalibrate","Turn the plotter to maximum brightness"],"White light ruins night vision in seconds."],
+["nav","coastal","Before a coastal night passage, you should…",["Pre-mark the lights you expect to see with their characteristics, and test your navigation lights","Rely on the plotter's light list","Plan to identify lights by colour alone","Leave the charts at home"],"Know what each light should look like before you see it."],
+
+/* ---------- TIDES ---------- */
+["tide","sea","Spring tides occur…",["Around new moon and full moon, with the largest range","Only in spring (September to November)","Around the quarter moons, with the smallest range","Once a year"],"Nothing to do with the season."],
+["tide","sea","Neap tides occur…",["Around first and last quarter moons, with the smallest range","Around full moon","Around new moon","Only in winter"],"Neaps give the smallest difference between high and low water."],
+["tide","sea","South African coastal tides are…",["Semi-diurnal: two high and two low waters a day","Diurnal: one high and one low a day","Absent","Only noticeable in harbours"],"High waters are roughly 12 hours 25 minutes apart."],
+["tide","sea","Roughly how long between high water and the next low water?",["About 6 hours","About 12 hours","About 3 hours","About 1 hour"],"About 6 h 12 min on average."],
+["tide","B","Rule of twelfths: how much of the range does the tide rise in the third hour after low water?",["3/12","1/12","2/12","6/12"],"1, 2, 3, 3, 2, 1 twelfths in hours 1 to 6."],
+["tide","B","Tidal range 1.8 m. How much does the tide rise in the first 2 hours after low water?",["0.45 m","0.3 m","0.9 m","0.15 m"],"1/12 + 2/12 = 3/12 of 1.8 m = 0.45 m."],
+["tide","B","The depth of water at a spot equals…",["Charted depth plus height of tide","Charted depth minus height of tide","Height of tide only","Charted depth only"],"Height of tide is measured above chart datum."],
+["tide","B","The tide is the vertical rise and fall of the sea. A tidal stream is…",["The horizontal flow of water caused by the tide","The same thing","The wave height","The current from the Agulhas"],"Streams run strongest in narrow entrances and around headlands."],
+["tide","sea","'Ebb' means…",["The tide is falling (going out)","The tide is rising (coming in)","Slack water at high tide","A spring tide"],"Flood = rising, ebb = falling."],
+["tide","sea","Crossing a river-mouth bar is usually most dangerous…",["On the ebb, especially with a big swell running against the outflow","At high water slack","On a neap flood","At midday"],"Outgoing water against incoming swell makes steep, breaking waves, and the bar is shallowest near low water."],
+["tide","sea","Wind blowing against the tide or current produces…",["Steep, short, breaking seas","Flatter seas","Long gentle swell","No change"],"The same thing, on a much bigger scale, happens with SW winds against the Agulhas Current."],
+
+/* ---------- WEATHER ---------- */
+["wx","all","In the Southern Hemisphere, wind blows around a low-pressure system…",["Clockwise","Anticlockwise","Straight into the centre","Away from the centre"],"The reverse of the Northern Hemisphere. Highs go anticlockwise down here."],
+["wx","all","Southern Hemisphere: stand with your back to the wind. The low pressure is…",["On your right","On your left","In front of you","Behind you"],"Buys Ballot's law, reversed for the south."],
+["wx","all","A falling barometer usually means…",["Weather is deteriorating and wind is likely to increase","Fine weather is coming","No change","Fog is lifting"],"A fast fall (a few hPa in 3 hours) is a strong warning."],
+["wx","all","On a weather map, closely spaced isobars mean…",["Strong winds","Light winds","Rain only","High pressure and calm"],"The closer the lines, the stronger the wind."],
+["wx","sea","Ahead of a cold front reaching the South African coast, you typically get…",["North-westerly wind, falling barometer, thickening cloud","South-westerly gale and rising barometer","Calm and clear skies","Easterly wind and rising barometer"],"After the front passes, the wind backs to SW, gets stronger and colder, the barometer rises, and a big swell follows."],
+["wx","all","A wind shifting from NW to W to SW (anticlockwise) is said to be…",["Backing","Veering","Gusting","Freshening"],"Veering is clockwise, e.g. N to NE."],
+["wx","all","A wind shifting clockwise, e.g. from north to north-east, is…",["Veering","Backing","Easing","Gusting"],""],
+["wx","sea","Which way does the Agulhas Current flow along South Africa's east and south coasts?",["Towards the south-west","Towards the north-east","Towards the north","It reverses daily"],"It flows down from Mozambique along the coast, sometimes at 4 to 5 knots."],
+["wx","sea","The most dangerous sea condition linked to the Agulhas Current is…",["A strong south-westerly wind blowing against the current, causing steep 'abnormal' waves","A north-easterly wind with the current","Calm conditions","An offshore berg wind"],"SA Weather Service issues abnormal-wave warnings for this. Ships have broken their backs in it."],
+["wx","all","A sea breeze is…",["An onshore wind on a hot afternoon as the land heats up","An offshore wind at night","A wind caused by a cold front","A wind that always blows from the south"],"At night it can reverse into an offshore land breeze."],
+["wx","all","What is the hidden danger of an offshore wind?",["The water looks calm near shore but gets rougher further out, and a breakdown drifts you out to sea","None, it always means good weather","It pushes you onto the beach","It causes fog"],"Many rescues start with 'it looked flat at the launch site'."],
+["wx","sea","Beaufort Force 6 ('strong breeze') is about…",["22 to 27 knots","11 to 16 knots","34 to 40 knots","5 to 10 knots"],"Force 4 is 11 to 16, Force 5 is 17 to 21, Force 7 is 28 to 33."],
+["wx","sea","A gale (Force 8) is…",["34 to 40 knots","22 to 27 knots","48 to 55 knots","17 to 21 knots"],""],
+["wx","sea","How does swell differ from wind waves?",["Swell is made by distant weather and keeps running after the local wind drops","Swell is always smaller","Swell only happens in harbours","There is no difference"],"Long-period swell causes big surf and dangerous breaking on bars and reefs."],
+["wx","C","Fog on the South African west coast is mainly…",["Advection fog: warm moist air moving over the cold Benguela water","Radiation fog from land cooling","Frontal fog","Steam fog over warm water"],"It can roll in fast, even on a sunny day."],
+["wx","sea","A berg wind is…",["A hot, dry offshore wind from the interior, often ahead of a cold front","A cold wind off icebergs","A sea breeze","A summer south-easter"],"Common in winter. A cold front with a wind shift often follows."],
+["wx","all","A towering cumulonimbus (thunderstorm) cloud brings…",["Sudden strong gusts, heavy rain and lightning. Get off the water early","Steady light winds","Fog","Only rain, no wind"],"Squall gusts can arrive before the rain."],
+["wx","sea","Wave height grows with wind strength, how long it blows, and…",["Fetch: the distance of open water it blows over","Water temperature only","The tide height","The moon phase"],""],
+["wx","all","In the Southern Hemisphere, wind blows around a high (anticyclone)…",["Anticlockwise, usually with settled weather","Clockwise, usually with storms","Straight out","Not at all"],""],
+["wx","all","Before launching you should…",["Check the official marine forecast and watch the barometer and sky","Ask the first person at the slipway","Rely on yesterday's forecast","Go and see what happens"],"South African Weather Service marine forecasts and coastal bulletins are the official source."],
+["wx","inland","On a large inland dam, what weather hazard catches boaters out most?",["Sudden squalls and afternoon thunderstorms that whip up a short, steep chop","Tidal currents","Sea fog","Swell"],"Highveld summer storms build quickly. Watch the sky to the west and leave early."],
+
+/* ---------- EMERGENCIES & RADIO ---------- */
+["emerg","all","When do you use MAYDAY?",["Grave and imminent danger to a vessel or person, needing immediate help","Engine trouble with no danger","A weather warning","A radio check"],"For example: sinking, fire out of control, someone overboard and lost."],
+["emerg","all","When do you use PAN-PAN?",["An urgent situation about the safety of a vessel or person, but not grave and imminent","Grave and imminent danger","A navigation warning","To ask for a radio check"],"For example: engine failure drifting slowly, or a medical problem that's not life-threatening yet. Calling early is better than calling late."],
+["emerg","all","SÉCURITÉ is used for…",["Safety messages, e.g. navigation or weather warnings","Distress","Urgency","Routine calls"],""],
+["emerg","all","The VHF distress, urgency, safety and calling channel is…",["Channel 16","Channel 6","Channel 70","Channel 12"],"Monitored around the South African coast. Move routine chat to a working channel."],
+["emerg","sea","VHF channel 70 is used for…",["Digital Selective Calling (DSC) only, never voice","Voice distress calls","Weather forecasts","Port operations"],"Your DSC radio uses it automatically."],
+["emerg","all","What is the correct order for a MAYDAY message?",["MAYDAY ×3, this is [boat ×3], MAYDAY [boat], position, nature of distress, help needed, number of people, other info, OVER","Position first, then boat name, then MAYDAY","Boat name ×3, then MAYDAY once, then OUT","MAYDAY, number of people, OUT"],"Memory hook MIPDANIO: Mayday, Identify, Position, Distress, Assistance, Number, Information, Over."],
+["emerg","all","When do you fire a red parachute rocket?",["To raise the alarm at long range when no rescuer is in sight","When the rescue boat is alongside","In daylight to show wind direction","To mark a diver"],"It climbs high and can be seen from far away. Hand flares are for pinpointing."],
+["emerg","all","When do you use a red hand flare?",["To pinpoint your position when rescuers are in sight or close","To attract attention from far away when nobody is near","To signal you are fishing","Only in harbour"],""],
+["emerg","all","Orange smoke is best used…",["By day, to pinpoint your position, especially to aircraft","At night","To show you are at anchor","To warn of a reef"],"It also shows rescuers the wind direction."],
+["emerg","all","How do you hold a hand flare once it's lit?",["Downwind and outboard, at arm's length, wearing gloves, without looking at it","Upwind so the smoke blows away from rescuers","Over the cockpit floor","Pointed at the rescue craft"],"Burning drips cause serious burns. Read the instructions on your flares before you need them."],
+["emerg","all","Which of these is a recognised distress signal?",["Slowly and repeatedly raising and lowering your outstretched arms","Waving one arm in circles","Flashing your navigation lights","One prolonged blast"],"Annex IV of the COLREGs. Waving hello at a passing boat can be misread."],
+["emerg","all","SOS in Morse code is…",["··· ––– ···","––– ··· –––","·–·· ·–··","–·–· –·–·"],"Three short, three long, three short."],
+["emerg","sea","An EPIRB…",["Sends a 406 MHz distress alert with your position via satellite and must be registered","Is a handheld VHF","Is a type of flare","Only works within 1 nm of shore"],"Required for Category A. In SA it must be registered with the SA Search and Rescue Organisation and checked monthly."],
+["emerg","sea","To send a DSC distress alert you…",["Lift the cover and hold the red DISTRESS button for about 5 seconds","Press the red button quickly 3 times","Switch to channel 16 and shout","Turn the radio off and on"],"It sends your MMSI and GPS position. Follow up with a MAYDAY voice call on Ch 16."],
+["emerg","C","A MAYDAY RELAY is sent…",["By a station passing on the distress of another vessel that can't call itself","By the vessel in distress to repeat its call","By the coast station to cancel a mayday","As a radio check"],""],
+["emerg","C","'SEELONCE MAYDAY' on the radio means…",["Radio silence: only distress traffic on this channel","The distress is over","Switch to channel 6","Reply immediately"],"'SEELONCE FEENEE' means normal working can resume."],
+["emerg","all","Your boat capsizes. What should you do?",["Stay with the boat; it is designed to float and is much easier to find","Swim for shore immediately","Split up to search for help","Take off your lifejacket to swim better"],"SA boats going to sea must float level when capsized. The capsize bottle holds your flares."],
+["emerg","all","When should you get into a liferaft?",["Only as a last resort, ideally stepping up into it from the boat","At the first sign of trouble","Only after the boat has sunk","Never"],"Step UP into a liferaft. The boat is the better liferaft while it floats."],
+["emerg","all","An engine fire breaks out at the stern. How do you position the boat?",["Bow into the wind so the flames blow away from the boat and crew","Stern into the wind","Beam to the wind","Keep going at full speed"],"Stop the engine, shut off fuel, and fight the fire at its base."],
+["emerg","all","Which extinguisher should you NOT use on a petrol fire?",["Water","Dry powder","CO₂","Foam"],"Water spreads burning fuel. Use dry powder, CO₂ or foam."],
+["emerg","all","How do you use a fire extinguisher (PASS)?",["Pull the pin, Aim at the base, Squeeze, Sweep side to side","Point at the flames' top and spray in bursts","Throw it at the fire","Pull, Aim at smoke, Shake, Spray"],""],
+["emerg","all","The three sides of the fire triangle are…",["Heat, fuel and oxygen","Heat, smoke and water","Fuel, wind and sparks","Oxygen, CO₂ and heat"],"Take away any one side and the fire goes out."],
+["emerg","all","Someone falls overboard. What do you do first?",["Shout 'man overboard', keep pointing at them, throw a lifebuoy, and press MOB on the GPS","Turn the boat around at full speed","Jump in after them","Call your shore contact on the phone"],"One person does nothing but point at the casualty. Lose sight of them and you may never find them again."],
+["emerg","all","When you approach a person in the water, you should…",["Approach slowly into the wind and sea, and put the engine in neutral close to them","Approach fast downwind","Reverse towards them","Circle them at speed"],"Keep the propeller far away from the casualty."],
+["emerg","all","Where do you recover a person from the water on an outboard boat?",["Over the side, well away from the propeller","Over the stern next to the motor","Over the bow while moving","It doesn't matter"],"Kill the engine or keep it in neutral."],
+["emerg","all","You're taking on water. What do you do?",["Find and stop the leak, pump or bail, get lifejackets on, and call PAN-PAN or MAYDAY early","Keep fishing and watch the level","Head out further to sea","Switch off the radio to save battery"],"Check the bung first. It's the most common culprit."],
+["emerg","all","Your engine fails and an onshore wind is pushing you towards rocks. Best immediate action?",["Drop anchor to stop drifting, then call for help","Wait to see what happens","Jump overboard and swim","Fire all flares immediately"],"An anchor buys time. Call before it's critical."],
+["emerg","all","Which number should you save in your phone for NSRI Sea Rescue emergencies?",["087 094 9774 (or 112 from a mobile)","10177 only","10111 only","There is no number; radio only"],"VHF Ch 16 is still first choice at sea. The NSRI number connects to their Emergency Operations Centre."],
+["emerg","sea","Who coordinates maritime search and rescue in South African waters?",["MRCC Cape Town (SAMSA)","The SAPS harbour office","The nearest yacht club","The SA Weather Service"],"Maritime Rescue Coordination Centre. The NSRI and SA Air Force respond under its coordination."],
+["emerg","sea","Do Day Skipper candidates need a radio operator's certificate?",["Yes, a valid certificate for operating a marine VHF in South Africa","No, any skipper may use a VHF","Only for Coastal Skipper","Only commercial skippers"],"Required for day skipper and above."],
+["emerg","all","How do you say 'P' in the phonetic alphabet?",["Papa","Peter","Pedro","Pop"],"A Alpha, B Bravo, C Charlie… M Mike, N November, P Papa, S Sierra."],
+["emerg","all","How do you say 'M' in the phonetic alphabet?",["Mike","Mother","Mary","Mango"],""],
+["emerg","sea","A skipper's duty when another vessel is in distress nearby is to…",["Render assistance as far as possible without serious danger to their own vessel","Assist only if paid salvage","Stay away to avoid liability","Report it after returning to port"],"Long-standing law of the sea. Also report dangers to navigation."],
+["emerg","all","What does the capsize bottle contain?",["Flares and other emergency equipment, tied on with a rope and easy to reach","Spare fuel","Drinking water only","Fishing gear"],"Required for categories A to E. If you capsize, the flares are no use stowed in a hatch underwater."],
+
+/* ---------- SEAMANSHIP ---------- */
+["sea","all","Which knot makes a fixed loop that won't slip or jam (e.g. a rescue loop)?",["Bowline","Clove hitch","Reef knot","Sheet bend"],"Easy to untie even after loading."],
+["sea","all","A clove hitch is…",["A quick, temporary hitch to a post or rail that can slip under changing loads","A permanent loop","A knot to join two ropes","A stopper knot"],"Back it up for anything important."],
+["sea","all","Which hitch secures a line to a ring or post and can be released under load?",["Round turn and two half hitches","Reef knot","Figure of eight","Bowline"],""],
+["sea","all","A reef knot is used to…",["Join two ropes of equal thickness (not for critical loads)","Join ropes of different thickness","Make a fixed loop","Stop a rope running through a block"],""],
+["sea","all","A sheet bend is used to…",["Join two ropes of different thickness","Make a fixed loop","Tie to a cleat","Stop a rope end"],""],
+["sea","all","A figure-of-eight knot is used as…",["A stopper knot at the end of a line","A mooring hitch","A joining knot","A loop for towing"],""],
+["sea","sea","Rule of thumb for anchoring with mostly rope: let out at least…",["5 times the depth (more in bad weather)","The same as the depth","2 times the depth","10 m regardless of depth"],"More scope gives a flatter pull on the anchor so it holds better. All-chain rodes need less, around 3 to 4 times."],
+["sea","sea","Why have a length of chain between the anchor and the rope?",["Its weight keeps the pull horizontal and it resists chafe on the seabed","It's lighter than rope","It floats","It makes recovery easier"],"Law: at least 5 m of chain for vessels 6 m or more, 3 m for smaller."],
+["sea","sea","How do you anchor properly?",["Head into the wind/current, stop, lower the anchor, pay out as you drift back, then set it gently astern","Throw it over while moving fast","Drop it from the stern","Lower it while going forward"],"Check it's holding with two transits or a GPS anchor alarm."],
+["sea","sea","How do you check whether your anchor is dragging?",["Watch transits or bearings on shore marks, or use a GPS anchor alarm","Look at the water colour","Pull on the rope by hand","Check the tide table"],""],
+["sea","sea","A trip line on an anchor is used to…",["Pull the anchor out backwards if it's fouled on rocks","Measure depth","Tie the anchor to the trailer","Mark the boat's position"],"Tied to the crown of the anchor. Essential on SA reefs."],
+["sea","all","Towing another boat, what is the main safety rule?",["Use strong attachment points, tow slowly, and stand well clear of the line under load","Tie to any cleat and go fast","Stand on the tow line to keep it down","Keep the line as short as possible in a swell"],"A snapping line can kill. In swell, lengthen the line so both boats ride in step."],
+["sea","sea","Surf launching: when do you go?",["Watch the sets and go in the lull after the last big wave of a set","As soon as the boat is in the water","On the biggest wave so it lifts you","Whenever the crew is ready"],"Time the sets from the beach before you commit."],
+["sea","sea","Going out through surf, how do you take the waves?",["Bow at right angles to the waves, and never let a breaking wave hit you side-on","At 45° to the waves","Side-on to reduce impact","Stern first"],"Side-on in the breakers means a broach or capsize."],
+["sea","sea","Coming in through surf, you should…",["Ride the back of a wave and don't surf down its face","Race ahead of the waves","Go in at full throttle on the biggest wave","Come in side-on"],"Watch behind you all the time."],
+["sea","sea","What is broaching?",["A following sea slews the boat sideways to the waves, risking a capsize","The bow digging into a wave","Running aground on a bar","Anchoring in the surf"],""],
+["sea","sea","What does a Surf Launching Endorsement require?",["At least 12 launches and returns through surf on 4 or more different days, plus a practical demo before an examiner","One launch with an instructor","A written exam only","A signed affidavit only"],"Needed for non-harbour launches on the eastern and south-eastern seaboard."],
+["sea","all","In a head sea in a planing boat, you should…",["Slow down and meet the waves slightly off the bow","Speed up to jump the waves","Take the waves side-on","Stop the engine"],"Slamming breaks boats and backs."],
+["sea","all","Coming alongside a jetty, you should…",["Approach slowly at a shallow angle, into the wind or current, with fenders out and lines ready","Approach fast at right angles","Approach downwind and stop with reverse","Jump ashore with a line before you arrive"],"Never put a hand or foot between the boat and the jetty."],
+["sea","C","Spring lines stop a moored boat from…",["Moving forward and backward along the jetty","Moving away from the jetty","Rolling","Turning on the anchor"],""],
+["sea","all","Before leaving, a skipper should…",["Check weather, fuel (+25% reserve), safety gear, bung and kill switch, brief everyone, and leave trip details with a shore contact","Just check fuel","Only check the weather","Inform nobody to avoid fuss"],"Most of these are legal requirements under the small vessel regulations."],
+["sea","all","Facing forward, port is…",["Your left","Your right","Behind you","Ahead of you"],"'Port' and 'left' both have four letters."],
+["sea","all","The leeward side is…",["The side away from the wind (downwind)","The side the wind is coming from","The front of the boat","The stern"],"Windward is upwind."],
+["sea","all","'Abaft the beam' means…",["Behind the beam, towards the stern","In front of the beam","Directly abeam","Above the deck"],""],
+["sea","all","Freeboard is…",["The height from the waterline to the deck edge or gunwale","The depth of hull below water","The width of the boat","The length at the waterline"],"Low freeboard means water comes aboard easily."],
+["sea","all","Draught is…",["How deep the hull goes below the waterline","The height above water","The air flow in the cabin","The tow line length"],""],
+["sea","inland","On an inland dam, the biggest underwater hazard is often…",["Submerged trees, rocks and fences exposed as the dam level changes","Coral reefs","Sharks","Tidal bars"],"Go slowly in unfamiliar water, especially when levels are low."],
+["sea","inland","Approaching swimmers, anglers or a no-wake zone on a dam, you should…",["Slow right down, give a wide berth, and follow the zoning set by the regulating authority","Keep speed and steer around them","Sound one prolonged blast and continue","Pass close to show them you've seen them"],"Wake can swamp small craft and injure swimmers."],
+
+/* ---------- ENGINES & STABILITY ---------- */
+["tech","all","After starting an outboard, what do you check straight away?",["The tell-tale cooling water stream","The fuel gauge only","The propeller pitch","The compass"],"No tell-tale means no cooling water. Stop the engine before it overheats."],
+["tech","all","No tell-tale stream. The likely cause is…",["Blocked water intake (plastic or weed) or a failed impeller","Too much fuel","A flat battery","Water in the fuel"],"Clear the intake. If that doesn't work, check the impeller."],
+["tech","all","The engine won't start. What are the first checks?",["Kill-switch lanyard attached, tank vent open, primer bulb firm, fuel on, in neutral","Change the propeller","Call for a tow immediately","Check the anchor"],"Most 'dead' engines are a kill-switch clip or a closed vent."],
+["tech","all","What is the primer bulb for?",["Pumping fuel from the tank to the engine before starting","Cooling the engine","Testing the battery","Measuring fuel level"],"Squeeze until firm."],
+["tech","all","A water-separating fuel filter is there to…",["Catch water in the fuel before it reaches the engine","Cool the fuel","Add oil to the fuel","Measure fuel use"],"Check and drain it regularly."],
+["tech","all","Why ventilate the bilge before starting an inboard petrol engine?",["Petrol vapour is heavier than air and collects in the bilge, so it can explode","To cool the engine","To dry the bilge","To remove CO₂"],"No smoking or sparks while refuelling."],
+["tech","all","By law, how much fuel reserve must a power-driven vessel carry?",["At least 25% more than the intended voyage needs","Exactly enough for the trip","10% extra","A full tank always"],"Small vessel regulations. Many skippers use the stricter 'rule of thirds'."],
+["tech","all","What's the most commonly forgotten item at the slipway?",["Putting the bung in","Loading the anchor","Taking the cooler box","Switching on the radio"],"Check it every launch."],
+["tech","all","Carbon monoxide from exhaust is dangerous because…",["It is odourless and can build up under canopies or in cabins","It smells strongly","It's only produced by diesel","It's heavier than water"],"Headache, dizziness and sleepiness are warning signs. Ventilate."],
+["tech","all","Near swimmers or a person in the water, your engine should be…",["In neutral or off","In gear at idle","At full throttle in reverse","Tilted up while running"],"Propeller injuries are devastating."],
+["tech","C","Propeller ventilation or cavitation is when…",["The propeller sucks in air or forms vapour bubbles, revs rise and thrust drops","The engine overheats","The fuel runs out","The boat floats too high"],"Trim down or reduce speed."],
+["tech","all","For better stability, weight should be kept…",["Low and central","High and to one side","Right in the bow","Right at the stern"],"A lower centre of gravity means a more stable boat."],
+["tech","all","What is 'free surface effect'?",["Loose water sloshing in the boat reduces stability","Water on the deck evaporating","The effect of wind on the hull","Floating debris"],"Pump or bail it out."],
+["tech","all","Overloading a boat…",["Reduces freeboard and stability, and is illegal beyond the certificate's limit","Makes it more stable","Only matters on inland waters","Is fine if everyone wears lifejackets"],""],
+["tech","all","Everyone rushes to one side to see a big fish. The risk is…",["A dangerous list, swamping or capsize","Engine overheating","Better stability","Running out of fuel"],"Brief your crew to keep the weight spread."],
+["tech","sea","By law, the built-in buoyancy of a seagoing small vessel must…",["Keep it afloat when swamped or capsized, providing a level platform","Keep it afloat for 1 hour","Only support the engine","Only be in the bow"],"So survivors can get out of the water and stay with the boat."],
+["tech","C","A planing hull…",["Rises and skims on top of the water at speed","Always pushes through the water","Can't exceed 7 knots","Has a keel for stability"],"Most ski-boats and RIBs plane."],
+["tech","all","Why carry spares and tools?",["The law requires spares and tools for emergency repairs to machinery and essential equipment","Only for long trips","Only for commercial boats","They are optional"],"Spark plugs, shear pin or prop nut, fuel filter, fuses, cable ties and tape."],
+["tech","all","Your launching trailer must be marked with…",["The vessel's name or approved marking, plus the owner's name and phone number","Only the registration number","Nothing","The skipper's certificate number"],""],
+
+/* ---------- LAW & SAFETY GEAR ---------- */
+["law","all","Who administers small vessel safety in South Africa?",["SAMSA (South African Maritime Safety Authority)","The NSRI","The SAPS","Transnet National Ports Authority"],""],
+["law","all","Which regulations govern small vessels?",["Merchant Shipping (National Small Vessel Safety) Regulations, 2007","The National Road Traffic Act","The Marine Living Resources Act only","The Harbours Act"],"Amended in 2008. Draft replacement regulations were published for comment in 2025."],
+["law","sea","Category A vessels may operate…",["Any distance from shore","Less than 40 nm from shore","Less than 15 nm from shore","Less than 5 nm from shore"],""],
+["law","sea","Category B vessels may operate…",["Less than 40 nm from shore","Less than 15 nm from shore","Any distance","Less than 5 nm from shore"],""],
+["law","sea","Category C vessels may operate…",["Less than 15 nm from shore","Less than 40 nm from shore","Less than 5 nm from shore","Within 1 nm of shore"],""],
+["law","sea","Category D vessels may operate…",["Less than 5 nm from shore","Less than 15 nm from shore","Within 1 nm of shore","Only on sheltered waters"],""],
+["law","sea","Category E vessels may operate…",["Not more than 1 nm from shore and 15 nm from an approved launch site","Less than 5 nm from shore","Less than 15 nm from shore","Only inside harbours"],""],
+["law","all","Category R covers…",["Sheltered waters: harbours, lagoons, tidal rivers and inland waters","Rescue craft only","Racing yachts","Rivers only"],"The Skipper Inland Waters certificate covers Category R vessels on inland waters."],
+["law","all","A Day Skipper certificate allows you to skipper…",["In daylight only","Day and night","At night only with a crew of 3","Anywhere offshore"],"Coastal Skipper covers day and night within 40 nm."],
+["law","sea","A Coastal Skipper (under 9 m) may operate…",["Day and night, within 40 nm of the coast","Daylight only within 15 nm","Any distance offshore","Only inside harbours"],""],
+["law","sea","Your boat is certified Category B but you hold a Day Skipper Category C. How far out may you take it?",["Less than 15 nm, in daylight only","40 nm, because the boat is Cat B","Any distance in daylight","15 nm day or night"],"Both your certificate and the boat's category limit you. The stricter one applies."],
+["law","all","The blood alcohol limit for a skipper is…",["Less than 0.05 g per 100 ml (same as driving)","0.08 g per 100 ml","There is no limit on the water","Zero for pleasure boats only"],"Breath limit is 0.24 mg per 1000 ml. Refusing a blood or breath test is itself an offence."],
+["law","all","A kill switch is legally required on…",["Power-driven vessels over 15 hp and 9 m or shorter, attached to the operator","All boats","Only jet skis","Only commercial vessels"],"Exception: you may unclip while launching or beaching through the surf zone."],
+["law","all","When must EVERYONE on board, including the skipper, wear a lifejacket?",["When launching or operating in surf or rough water","Only at night","Only when the skipper is under 18","Never; it's optional"],"Also: children under 12 on deck while underway, and anyone the skipper tells to."],
+["law","all","Children under what age must wear a lifejacket on deck while underway?",["12","16","8","5"],""],
+["law","all","Before each trip, the skipper must…",["Give everyone on board essential safety information and have safety gear ready","Only check fuel","Collect certificates from passengers","Radio SAMSA"],""],
+["law","all","Voyage details must be…",["Left with a named shore contact, who is told when you return","Posted on social media","Sent to SAMSA by email","Kept on board only"],"If you don't come back, someone knows where to look and when to raise the alarm."],
+["law","all","How long is a Certificate of Fitness (COF) valid for?",["Up to 12 months","5 years","2 years","Indefinitely"],"May be extended by up to 6 months in special circumstances."],
+["law","all","May you carry more people than your boat's certificate allows?",["Only in an emergency","Yes, if they all wear lifejackets","Yes, on calm days","Yes, if they are children"],""],
+["law","sea","Lifejackets required for Categories A to D:",["One approved lifejacket per person on board","One for every two people","Only for the skipper","Only for children"],"Categories E and R: one approved buoyancy aid per person."],
+["law","C","How many red hand flares and red parachute rockets must a Category C boat carry?",["2 hand flares and 2 parachute rockets","4 and 4","6 projectile flares","1 of each"],"Categories A and B: 4 of each. Categories A to D also need a floating orange smoke."],
+["law","B","How many red hand flares and parachute rockets must a Category B boat carry?",["4 hand flares and 4 parachute rockets","2 and 2","6 and 0","1 and 1"],""],
+["law","sea","What flare kit do Category E boats need?",["A projectile flare set of at least 6 flares, plus a hand-held smoke","4 parachute rockets","No flares","1 red hand flare"],""],
+["law","sea","A 406 MHz EPIRB is compulsory for…",["Category A","All categories","Categories A to C","Category E only"],""],
+["law","sea","A marine VHF (or 29 MHz) radio is compulsory for…",["Categories A to D","Category A only","All vessels including inland","Only boats over 9 m"],"VHF is compulsory on passenger vessels whatever their area."],
+["law","sea","A magnetic compass is compulsory for…",["Categories A to D","Category A only","All categories including R","Only boats with GPS"],""],
+["law","B","Navigation charts are compulsory for…",["Categories A and B","All categories","Category C only","None"],"Corrected, or renewed every six years."],
+["law","sea","Minimum anchor rope length for a Category C boat?",["100 m","50 m","30 m","200 m"],"Category E: at least 50 m. Chain: 5 m for boats 6 m or more, 3 m under 6 m."],
+["law","sea","How much drinking water must Categories A to D carry?",["1 litre per person","5 litres in total","None","500 ml per person"],""],
+["law","all","Two oars or paddles are required for…",["Category D, E and R boats with a single outboard petrol engine","All boats","Only sailing dinghies","Only boats over 9 m"],""],
+["law","all","How many fire extinguishers are required?",["One per engine (more on bigger decked vessels), serviced annually","One per boat regardless","None for outboards","Two per person"],""],
+["law","all","Lifejackets, lifebuoys and flares must be marked with…",["The vessel's name or approved marking","The owner's ID number","The expiry date of the COF","Nothing"],""],
+["law","sea","A sea-going boat that is not painted a highly visible colour must carry…",["A 2 m × 2 m canvas sheet in a visible colour","An extra flare","A strobe light","A radar reflector"],""],
+["law","all","Water-skiing rules: which is correct?",["No skiing from dusk to dawn, a competent observer must be on board, and no steel tow rope","Skiing allowed at night with lights","The driver may also act as observer","Any rope may be used"],"Show a 500 mm square red flag when picking up a skier, and stay at least 100 m behind another boat that is towing."],
+["law","all","Jet skis and vessels under 3 m may operate…",["Only in designated areas, no more than 1000 m offshore","Anywhere within 5 nm","Only on inland dams","Anywhere in daylight"],""],
+["law","sea","A passenger vessel may operate no further than…",["5 nm from shore and 15 nm from a safe haven","1 nm from shore","15 nm from shore","40 nm from shore"],""],
+["law","sea","A sea anchor (drogue) with hawser and tripping line is required for…",["Surf-launched vessels under 9 m","All boats","Only yachts","Only Category A"],""],
+["law","sea","A liferaft can be replaced by built-in buoyancy for non-passenger vessels in…",["Categories B, C, D and E","Category A only","No category","Category R only"],"Category A must carry a self-inflating liferaft."],
+["law","B","Minimum age to hold a Day Skipper Category B?",["18","16","21","14"],"Other day skipper grades start at 16, but you need to be 18 for a commercial endorsement."],
+["law","all","What does the skipper written exam consist of?",["Three sections (chartwork; emergencies/seamanship/weather; power/law/naval architecture) plus first aid, then oral and practical","One 20-question quiz","Only a practical test","An oral only"],"Pass marks: 60%, 60%, 50%, and 60% for first aid (unless you have a Level II certificate)."],
+
+/* ---------- FIRST AID ---------- */
+["aid","all","Hypothermia is a core body temperature below…",["35 °C","37 °C","30 °C","33 °C"],""],
+["aid","all","Early signs of hypothermia include…",["Shivering, pale cold skin, clumsiness and confusion","Sweating and flushed skin","High fever","Rash"],"Shivering stops in severe cases, which is a bad sign."],
+["aid","all","How do you treat a hypothermic casualty on board?",["Get them out of the wind, remove wet clothes, insulate them, and give warm sweet drinks only if fully conscious","Rub their arms and legs hard","Give them alcohol","Put them in a hot shower immediately"],"Warm the core gently. A space blanket and shelter make a big difference."],
+["aid","all","How should a hypothermic person be lifted from the water?",["Horizontally, if possible","Feet first, vertically","By the arms only","It makes no difference"],"Lifting vertically can cause a collapse as blood pools in the legs."],
+["aid","all","In the first minute in cold water, the main danger is…",["Cold water shock: gasping and uncontrolled breathing","Hypothermia","Sharks","Sunburn"],"Float, get your breathing under control, then act. A lifejacket keeps you up while you do."],
+["aid","all","The HELP position in the water is…",["Knees pulled to chest with arms wrapped around, wearing a lifejacket","Floating flat on your back with arms out","Treading water hard","Swimming slowly"],"Heat Escape Lessening Posture. In a group, huddle together."],
+["aid","all","The CPR ratio for an adult is…",["30 compressions to 2 breaths","15 to 2","5 to 1","30 to 5"],""],
+["aid","all","For a drowning casualty who isn't breathing, CPR starts with…",["5 rescue breaths, then 30 compressions to 2 breaths","30 compressions immediately","Back blows","The recovery position"],"Drowning is a lack of oxygen, so breaths come first."],
+["aid","all","Chest compression rate and depth for an adult?",["100 to 120 per minute, 5 to 6 cm deep","60 per minute, 2 cm deep","150 per minute, 10 cm deep","30 per minute, 3 cm deep"],""],
+["aid","all","First aid for severe bleeding is…",["Firm direct pressure on the wound and raise it","Wash it with seawater and leave it","Apply ice only","Remove any embedded objects"],"Add more dressings on top. Don't remove soaked ones."],
+["aid","all","First aid for a burn is…",["Cool it under cool running water for 20 minutes, then cover loosely (e.g. cling film)","Apply butter or oil","Burst the blisters","Apply ice directly"],""],
+["aid","all","Signs of shock include…",["Pale, cold, clammy skin and a rapid, weak pulse","Flushed, hot skin and a slow pulse","Hiccups","High fever"],"Lay them down, raise the legs (if no injury prevents it), keep them warm, give nothing by mouth, and get help."],
+["aid","all","Best advice for a seasick crew member?",["Stay on deck in fresh air, look at the horizon, keep drinking water, and take medication before leaving next time","Go below and lie in the cabin","Read a book to distract yourself","Lean over the stern alone"],"Seasickness leads to dehydration and hypothermia, and people get hurt leaning overboard."],
+["aid","all","Signs of heatstroke include…",["Hot, dry skin, confusion and a high body temperature","Shivering and pale skin","A slow pulse and cold skin","Sneezing"],"Cool them fast, get them into shade, and call for help. It's a medical emergency."],
+["aid","all","An unconscious casualty who is breathing should be placed…",["In the recovery position","Flat on their back","Sitting upright","Face down"],"This keeps the airway open."],
+["aid","all","A suspected broken bone should be…",["Supported and immobilised in the position found","Straightened immediately","Massaged","Left unsupported"],""],
+["aid","all","A conscious adult is choking and can't breathe. You give…",["Up to 5 back blows, then up to 5 abdominal thrusts, and repeat","Water to drink","CPR immediately","Nothing; wait for it to pass"],""],
+["aid","all","The order for checking a casualty is…",["Danger, Response, Send for help, Airway, Breathing, CPR","Airway, Breathing, Danger, Response","CPR first, then check danger","Response, CPR, Airway"],"Check for Danger first, so you don't become the second casualty."],
+["aid","all","A fishhook is embedded past the barb. Safest approach?",["Don't yank it out; immobilise it and get medical help if you can't remove it safely","Pull it straight back hard","Leave it in for the rest of the trip without covering","Cut the finger"],"Infection is a risk. Keep tetanus shots up to date."]
+];
+
+/* ---------- CRAM NOTES (HTML) ---------- */
+const NOTES = [
+{id:"exam", title:"The exam & your grade", topic:null, html:`
+<p><b>How it works.</b> Theory (written), then an oral, then a practical. The written paper is in sections:</p>
+<table class="t"><thead><tr><th>Section</th><th>Share</th><th>Pass</th></tr></thead><tbody>
+<tr><td>1. Chartwork</td><td>40%</td><td>60%</td></tr>
+<tr><td>2. Emergencies, seamanship, weather</td><td>40%</td><td>60%</td></tr>
+<tr><td>3. Power, law, naval architecture</td><td>20%</td><td>50%</td></tr>
+<tr><td>Elementary first aid</td><td>separate</td><td>60%</td></tr></tbody></table>
+<p>The oral covers anything weak on your paper. Know the collision rules cold: they're the classic oral topic.</p>
+<table class="t"><thead><tr><th>Grade</th><th>What it lets you do</th></tr></thead><tbody>
+<tr><td>Skipper Inland Waters</td><td>Category R vessels on inland waters, any time</td></tr>
+<tr><td>Day Skipper Cat E</td><td>Daylight; within 1 nm of shore and 15 nm of the launch site</td></tr>
+<tr><td>Day Skipper Cat C</td><td>Daylight; under 15 nm from shore</td></tr>
+<tr><td>Day Skipper Cat B</td><td>Daylight; under 40 nm from shore (age 18+)</td></tr>
+<tr><td>Coastal Skipper Cat B</td><td>Day AND night; within 40 nm</td></tr></tbody></table>`},
+{id:"rules", title:"Rules of the road", topic:"rules", html:`
+<p><b>Who gives way. Learn this order:</b> NUC and RAM → constrained by draught → fishing → sailing → power. Each one keeps clear of the ones before it. <i>'Nobody Really Cares For Slow Powerboats'.</i></p>
+<p><b>Overrides everything:</b> the overtaking vessel always keeps clear (Rule 13), even a powerboat overtaking a yacht.</p>
+<ul>
+<li><b>Head-on (Rule 14):</b> both turn to starboard; pass port to port.</li>
+<li><b>Crossing (Rule 15):</b> if she's on your <b>starboard</b>, you give way and don't cross ahead of her.</li>
+<li><b>Give-way (16):</b> act early and substantially.</li>
+<li><b>Stand-on (17):</b> hold course and speed. You MAY act if she clearly isn't, and MUST act if collision is unavoidable otherwise. Don't turn to port for a vessel on your port side.</li>
+<li><b>Risk of collision (7):</b> steady bearing + closing range.</li>
+<li><b>Narrow channel (9):</b> keep to the starboard side. Under 20 m, don't impede ships that can only use the channel.</li>
+<li><b>TSS (10):</b> cross at right angles.</li>
+<li><b>Sail vs sail (12):</b> port tack gives way to starboard tack; windward gives way to leeward.</li>
+<li><b>Fog (19):</b> safe speed; hear a signal ahead of the beam → slow to steerage way.</li></ul>
+<p class="hook">Trolling lines don't make you a 'vessel engaged in fishing'. Only nets, lines or trawls that restrict manoeuvring do.</p>`},
+{id:"lights", title:"Lights & shapes", topic:"lights", html:`
+<table class="t"><thead><tr><th>Light</th><th>Arc</th><th>Range (&lt;12 m)</th></tr></thead><tbody>
+<tr><td>Masthead (white)</td><td>225°</td><td>2 nm</td></tr>
+<tr><td>Sidelights (G stbd / R port)</td><td>112.5° each</td><td>1 nm</td></tr>
+<tr><td>Sternlight (white)</td><td>135°</td><td>2 nm</td></tr>
+<tr><td>All-round</td><td>360°</td><td>2 nm</td></tr></tbody></table>
+<table class="t"><thead><tr><th>All-round lights</th><th>Day shape</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Red over red</td><td>● ●</td><td>Not under command</td></tr>
+<tr><td>Red, white, red</td><td>● ◆ ●</td><td>Restricted in ability to manoeuvre</td></tr>
+<tr><td>Red, red, red</td><td>▮ cylinder</td><td>Constrained by draught</td></tr>
+<tr><td>Green over white</td><td>⧗ cones</td><td>Trawling</td></tr>
+<tr><td>Red over white</td><td>⧗ cones</td><td>Fishing (other)</td></tr>
+<tr><td>White over red</td><td>(flag H)</td><td>Pilot on duty</td></tr>
+<tr><td>One white</td><td>● (one)</td><td>At anchor</td></tr>
+<tr><td>Red, red + anchor light</td><td>● ● ●</td><td>Aground</td></tr>
+<tr><td>Yellow over sternlight</td><td>◆ if tow &gt; 200 m</td><td>Towing</td></tr>
+<tr><td>—</td><td>▼ cone, point down</td><td>Motor-sailing</td></tr>
+<tr><td>—</td><td>Rigid flag A</td><td>Divers down</td></tr></tbody></table>
+<p class="hook">'Green over white, trawling at night. Red over white, fishing at night. White over red, pilot ahead. Red over red, the captain is dead.'</p>
+<p class="hook">'If to starboard red appear, 'tis your duty to keep clear. Green to green or red to red, perfect safety, go ahead.'</p>`},
+{id:"sound", title:"Sound signals", topic:"sound", html:`
+<p>Short ● ≈ 1 s. Prolonged ▬ = 4–6 s.</p>
+<table class="t"><thead><tr><th>In sight of each other</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>●</td><td>Altering to starboard</td></tr>
+<tr><td>● ●</td><td>Altering to port</td></tr>
+<tr><td>● ● ●</td><td>Engines astern</td></tr>
+<tr><td>● ● ● ● ●</td><td>I doubt your intentions</td></tr>
+<tr><td>▬</td><td>Approaching a blind bend</td></tr>
+<tr><td>▬ ▬ ●</td><td>I'll overtake on your starboard side (channel)</td></tr>
+<tr><td>▬ ▬ ● ●</td><td>I'll overtake on your port side (channel)</td></tr>
+<tr><td>▬ ● ▬ ●</td><td>Agree to be overtaken</td></tr></tbody></table>
+<table class="t"><thead><tr><th>In fog (every 2 min or less)</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>▬</td><td>Power, making way</td></tr>
+<tr><td>▬ ▬</td><td>Power, underway, stopped</td></tr>
+<tr><td>▬ ● ●</td><td>Sailing, fishing, NUC, RAM, CBD, towing</td></tr>
+<tr><td>▬ ● ● ●</td><td>Being towed (manned)</td></tr>
+<tr><td>Bell 5 s every minute</td><td>At anchor</td></tr>
+<tr><td>3 strokes + bell + 3 strokes</td><td>Aground</td></tr></tbody></table>
+<p class="hook">1-2-3 short = right, left, reverse.</p>`},
+{id:"buoy", title:"Buoyage (IALA Region A)", topic:"buoy", html:`
+<p><b>South Africa = Region A.</b> Coming in from sea: <b>red can to port</b>, <b>green cone to starboard</b>. 'Red right returning' is the American system, so it's wrong here.</p>
+<table class="t"><thead><tr><th>Mark</th><th>Look</th><th>Light</th></tr></thead><tbody>
+<tr><td>North cardinal</td><td>▲▲ black over yellow</td><td>White, continuous Q/VQ</td></tr>
+<tr><td>East cardinal</td><td>▲▼ black-yellow-black</td><td>White, 3 flashes</td></tr>
+<tr><td>South cardinal</td><td>▼▼ yellow over black</td><td>White, 6 + long flash</td></tr>
+<tr><td>West cardinal</td><td>▼▲ yellow-black-yellow</td><td>White, 9 flashes</td></tr>
+<tr><td>Isolated danger</td><td>Black, red bands, ●●</td><td>White Fl(2)</td></tr>
+<tr><td>Safe water</td><td>Red/white stripes, ●</td><td>White Iso/Oc/LFl 10s/Mo(A)</td></tr>
+<tr><td>Special</td><td>Yellow, ✕</td><td>Yellow</td></tr>
+<tr><td>New wreck</td><td>Blue/yellow stripes, ✚</td><td>Alternating blue/yellow</td></tr>
+<tr><td>Pref. channel to stbd</td><td>Red, green band</td><td>Fl(2+1) R</td></tr></tbody></table>
+<p class="hook">Cardinal cones point to where the black is. Flash counts follow a clock face: 3 (east), 6 (south), 9 (west), north never stops.</p>
+<p>Light codes: <b>Fl</b> light shorter than dark · <b>Oc</b> light longer than dark · <b>Iso</b> equal · <b>Q</b> ~60/min · <b>VQ</b> ~120/min · <b>LFl</b> ≥2 s flash.</p>`},
+{id:"nav", title:"Navigation & chartwork", topic:"nav", html:`
+<ul><li>1 nm = 1852 m = 1′ of latitude. 1 knot = 1 nm/h. 1 cable = 0.1 nm.</li>
+<li>Measure distance on the <b>latitude</b> (side) scale, level with where you are.</li>
+<li><b>Speed × time = distance.</b> Six-minute rule: in 6 min you go speed ÷ 10.</li>
+<li><b>Variation</b> = true vs magnetic north (from the compass rose). <b>Deviation</b> = your own boat's error (changes with heading).</li>
+<li><b>Compass → True: add East</b> (CADET). True → Compass: add West ('error West, compass best').</li>
+<li>Example: 100°C, dev 2°E, var 25°W → 102°M → <b>077°T</b>.</li>
+<li>Fix: two bearings ~90° apart; a transit is best (no compass error). Cocked hat: assume the worst corner.</li>
+<li>DR = course and distance only. EP adds current and leeway.</li>
+<li>Depths are below chart datum (≈ lowest tide). Underlined = drying height.</li>
+<li>Chart light: <i>Fl G 5s 12m 5M</i> = green flash every 5 s, 12 m high, 5 nm range.</li></ul>`},
+{id:"tide", title:"Tides", topic:"tide", html:`
+<ul><li>SA tides are <b>semi-diurnal</b>: two highs and two lows a day; ~6 h between HW and LW.</li>
+<li><b>Springs</b> at new and full moon (biggest range). <b>Neaps</b> at the quarter moons.</li>
+<li>Flood = rising/in. Ebb = falling/out.</li>
+<li>Rule of twelfths: 1-2-3-3-2-1 twelfths of the range per hour.</li>
+<li>Depth = charted depth + height of tide.</li>
+<li>River bars: worst on the ebb with swell running in. Wind against tide or current makes steep, breaking seas.</li></ul>`},
+{id:"wx", title:"Weather", topic:"wx", html:`
+<ul><li>Southern Hemisphere: lows go <b>clockwise</b>, highs anticlockwise. Back to the wind, the low is on your <b>right</b>.</li>
+<li>Falling barometer + tight isobars = wind coming.</li>
+<li><b>Cold front (SA):</b> NW wind and falling glass ahead → backs W then SW, stronger and colder, glass rises, big swell after.</li>
+<li>Backing = anticlockwise shift. Veering = clockwise.</li>
+<li><b>Agulhas Current</b> runs SW down the east and south coast. SW gale against it makes abnormal 'freak' waves.</li>
+<li>Sea breeze onshore in hot afternoons; land breeze offshore at night. Offshore wind looks flat inshore but is dangerous further out.</li>
+<li>Berg wind: hot, dry offshore wind ahead of a front. West coast fog: warm air over cold Benguela water.</li>
+<li>Beaufort: F4 11–16 kn · F5 17–21 · F6 22–27 · F7 28–33 · F8 gale 34–40.</li></ul>`},
+{id:"emerg", title:"Emergencies & radio", topic:"emerg", html:`
+<ul><li><b>MAYDAY</b> grave and imminent danger · <b>PAN-PAN</b> urgent, not grave · <b>SÉCURITÉ</b> safety warning.</li>
+<li>VHF <b>Ch 16</b> distress and calling. <b>Ch 70</b> DSC only (hold the red button ~5 s).</li>
+<li>MAYDAY order, <b>MIPDANIO</b>: Mayday ×3 · Identify (boat ×3) · Position · Distress · Assistance · Number aboard · Information · Over.</li>
+<li>Parachute rocket = long range, nobody in sight. Hand flare = pinpoint for rescuers in sight. Orange smoke = by day, for aircraft.</li>
+<li>Hold flares downwind and outboard, at arm's length.</li>
+<li><b>Man overboard:</b> shout, point (never stop pointing), throw a lifebuoy, press MOB, come back slowly into the wind, neutral near them, recover over the side.</li>
+<li><b>Fire:</b> put the fire downwind (if it's aft, bow into wind), cut the fuel, PASS at the base. Never water on petrol.</li>
+<li><b>Capsize:</b> stay with the boat. Flares are in the capsize bottle.</li>
+<li>NSRI emergency: <b>087 094 9774</b> · 112 from a mobile. SAR coordination: MRCC Cape Town.</li></ul>`},
+{id:"sea", title:"Seamanship", topic:"sea", html:`
+<ul><li><b>Bowline</b> fixed loop · <b>clove hitch</b> quick and temporary · <b>round turn and two half hitches</b> to a ring or post · <b>reef knot</b> same-size ropes · <b>sheet bend</b> different sizes · <b>figure of eight</b> stopper.</li>
+<li>Anchoring: into the wind or current, lower (don't throw), drift back, set gently. Scope about 5× depth with rope. Trip line on reefs.</li>
+<li>Towing: strong points, slow, long line in swell, stand clear of the line.</li>
+<li>Surf: watch the sets, go in the lull, bow square to the waves; come in on the back of a wave. Broach = turned sideways by a following sea.</li>
+<li>Pre-departure: weather · fuel +25% · safety gear · <b>bung</b> · kill switch · briefing · shore contact.</li></ul>`},
+{id:"tech", title:"Engines & stability", topic:"tech", html:`
+<ul><li>Start, then <b>check the tell-tale</b>. No water? Stop. Likely a blocked intake or the impeller.</li>
+<li>Won't start: kill switch · tank vent · primer bulb · fuel on · neutral.</li>
+<li>Petrol vapour sinks into bilges. Ventilate; no smoking while fuelling.</li>
+<li>CO is odourless. Watch for headaches under canopies.</li>
+<li>Stability: weight low and central. Loose water (free surface) and overloading kill stability.</li>
+<li>Built-in buoyancy must float the boat level when swamped or capsized.</li></ul>`},
+{id:"law", title:"Law & safety gear", topic:"law", html:`
+<table class="t"><thead><tr><th>Category</th><th>Limit</th></tr></thead><tbody>
+<tr><td>A</td><td>Any distance</td></tr><tr><td>B</td><td>&lt; 40 nm from shore</td></tr><tr><td>C</td><td>&lt; 15 nm</td></tr><tr><td>D</td><td>&lt; 5 nm</td></tr><tr><td>E</td><td>≤ 1 nm from shore and 15 nm from the launch site</td></tr><tr><td>R</td><td>Sheltered waters (harbours, lagoons, tidal rivers, inland)</td></tr></tbody></table>
+<table class="t"><thead><tr><th>Gear</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody>
+<tr><td>Lifejacket / person</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>buoyancy aid</td></tr>
+<tr><td>Red hand flares</td><td>4</td><td>4</td><td>2</td><td>2</td><td>6-flare projectile set</td></tr>
+<tr><td>Parachute rockets</td><td>4</td><td>4</td><td>2</td><td>2</td><td>—</td></tr>
+<tr><td>Orange smoke</td><td>float</td><td>float</td><td>float</td><td>float</td><td>hand-held</td></tr>
+<tr><td>VHF / 29 MHz</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+<tr><td>Compass</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+<tr><td>Charts</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>EPIRB 406 MHz</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Water 1 L / person</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+<tr><td>Anchor rope</td><td>100 m</td><td>100 m</td><td>100 m</td><td>100 m</td><td>50 m</td></tr></tbody></table>
+<p>All categories: waterproof torch · fire extinguisher per engine · capsize bottle (not R) · spares and tools · first-aid kit (E/R if over 15 hp). Chain: 5 m (boat 6 m+), 3 m under 6 m. Paddles: D/E/R with a single petrol outboard.</p>
+<ul><li>Alcohol: under <b>0.05 g/100 ml</b> blood (0.24 mg/1000 ml breath). Refusing a test is an offence.</li>
+<li>Kill switch: over 15 hp and ≤ 9 m, clipped on (not required in the surf zone).</li>
+<li>Lifejackets worn: everyone in surf or rough water · under-12s on deck · when the skipper says.</li>
+<li>Fuel: voyage + <b>25%</b>. Brief everyone. Leave trip details with a shore contact.</li>
+<li>COF valid up to 12 months. Never exceed the certified number of people (except in an emergency).</li>
+<li>Your certificate AND the boat's category both limit you. The stricter one wins.</li>
+<li>Water-ski: no dusk-to-dawn, observer aboard, red flag when picking up, stay 100 m behind tows. Jet skis and craft under 3 m: designated areas, ≤ 1000 m offshore.</li></ul>`},
+{id:"aid", title:"First aid", topic:"aid", html:`
+<ul><li><b>DRSABC:</b> Danger, Response, Send for help, Airway, Breathing, CPR.</li>
+<li>CPR adult 30:2, 100–120/min, 5–6 cm deep. Drowning: start with <b>5 rescue breaths</b>.</li>
+<li><b>Hypothermia</b> (&lt; 35 °C): shelter, dry, insulate, warm gently; sweet drinks only if fully conscious; no alcohol; lift from the water horizontally.</li>
+<li>Cold water shock: first minute, gasping. Float and calm your breathing. HELP posture.</li>
+<li>Bleeding: direct pressure and elevation. Burns: 20 min under cool running water, then cling film.</li>
+<li>Shock: lie flat, legs up, keep warm, nothing by mouth.</li>
+<li>Unconscious and breathing: recovery position. Choking: 5 back blows, then 5 abdominal thrusts.</li></ul>`}
+];
+
+</script>
+<script>
+{
+/* ================= utilities ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rnd = Math.random;
+const pick = (a, r = rnd) => a[Math.floor(r() * a.length)];
+const shuffle = (a, r = rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("skcram_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("skcram_" + k, JSON.stringify(v)); } catch (e) {} }
+};
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2200); }
+async function copyText(txt, fallbackEl) {
+  try { await navigator.clipboard.writeText(txt); toast("Copied. Paste it in the WhatsApp group"); return; } catch (e) {}
+  if (fallbackEl) { fallbackEl.hidden = false; fallbackEl.value = txt; fallbackEl.select(); toast("Select and copy the text below"); }
+}
+
+/* ================= grades & state ================= */
+const GRADES = [
+  {id:"inland", name:"Skipper Inland Waters", short:"Inland Waters", gi:0},
+  {id:"e", name:"Day Skipper Category E", short:"Day Skipper E", gi:1},
+  {id:"c", name:"Day Skipper Category C", short:"Day Skipper C", gi:2},
+  {id:"b", name:"Day Skipper Category B", short:"Day Skipper B", gi:3},
+  {id:"coastal", name:"Coastal Skipper Category B", short:"Coastal Skipper B", gi:4}
+];
+const allowed = (tag, gi) => tag === "all" || (tag === "inland" && gi === 0) || (tag === "sea" && gi >= 1) || (tag === "C" && gi >= 2) || (tag === "B" && gi >= 3) || (tag === "coastal" && gi === 4);
+const ITEMS = BANK.map(([t, g, q, opts, exp]) => ({id: hash(q), t, g, q, opts, exp}));
+const S = Object.assign({grade:"c", box:{}, step:0, ans:0, ok:0, examDate:"2026-12-07", exams:[], gr:{}, fast:false, crew:["", ""]}, store.get("state", {}));
+const save = () => store.set("state", S);
+const grade = () => GRADES.find(g => g.id === S.grade) || GRADES[2];
+const GAPS = [2, 5, 11, 25, 60, 150];
+
+function record(id, ok) {
+  const b = S.box[id] || {b:0, n:0, w:0, d:0};
+  b.n++; if (ok) b.b = Math.min(5, b.b + 1); else { b.w++; b.b = 0; }
+  b.d = S.step + GAPS[b.b]; S.box[id] = b; S.step++; S.ans++; if (ok) S.ok++; save();
+}
+function recordGen(kind, ok) { const a = S.gr[kind] || []; a.push(ok ? 1 : 0); S.gr[kind] = a.slice(-20); S.ans++; if (ok) S.ok++; save(); }
+const isWeak = i => { const b = S.box[i.id]; return !!b && b.w > 0 && b.b < 2; };
+function poolFor(topic) {
+  const gi = grade().gi;
+  return ITEMS.filter(i => allowed(i.g, gi) && (topic === "all" || (topic === "weak" ? isWeak(i) : i.t === topic)));
+}
+function nextItem(list, lastId) {
+  const cand = list.filter(i => i.id !== lastId); if (!cand.length) return list[0];
+  const due = cand.filter(i => S.box[i.id] && S.box[i.id].d <= S.step);
+  if (due.length) { const m = Math.min(...due.map(i => S.box[i.id].b)); return pick(due.filter(i => S.box[i.id].b === m)); }
+  const fresh = cand.filter(i => !S.box[i.id]);
+  if (fresh.length) return pick(fresh);
+  return cand.sort((a, b) => S.box[a.id].d - S.box[b.id].d)[0];
+}
+const itemMastery = i => Math.min((S.box[i.id] || {b:0}).b, 3) / 3;
+function mastery(list) { return list.length ? Math.round(100 * list.reduce((a, i) => a + itemMastery(i), 0) / list.length) : 0; }
+function genMastery(kind) { const a = S.gr[kind] || []; if (!a.length) return 0; const acc = a.reduce((x, y) => x + y, 0) / a.length; return Math.round(100 * acc * Math.min(1, a.length / 12)); }
+
+/* ================= night lights ================= */
+const VT = {
+  power:"Power-driven vessel under 50 m, underway", power50:"Power-driven vessel 50 m or more, underway", small:"Power-driven vessel under 12 m",
+  sail:"Sailing vessel underway", trawl:"Vessel trawling", fish:"Vessel fishing (not trawling)", nuc:"Vessel not under command",
+  ram:"Vessel restricted in her ability to manoeuvre", cbd:"Vessel constrained by her draught", pilot:"Pilot vessel on duty",
+  tow:"Power-driven vessel towing (tow 200 m or less)", anchor:"Vessel at anchor", aground:"Vessel aground"
+};
+const A4 = ["head", "port", "stbd", "stern"], A3 = ["head", "port", "stbd"];
+const VS = {
+  power:{mh:1, sides:1, stern:1, asp:A3, ex:["small"], sz:.85},
+  power50:{mh:2, sides:1, stern:1, asp:A3, sz:1.1},
+  small:{arw:1, sides:1, asp:A3, ex:["power"], sz:.6},
+  sail:{sides:1, stern:1, sail:1, asp:A3, sz:.8},
+  trawl:{ar:["g","w"], sides:1, stern:1, asp:A4, sz:.9},
+  fish:{ar:["r","w"], sides:1, stern:1, asp:A4, sz:.85},
+  nuc:{ar:["r","r"], sides:1, stern:1, asp:A4, sz:1},
+  ram:{ar:["r","w","r"], mh:1, sides:1, stern:1, asp:A4, sz:.95},
+  cbd:{ar:["r","r","r"], mh:2, sides:1, stern:1, asp:A4, sz:1.1, g:2},
+  pilot:{ar:["w","r"], sides:1, stern:1, asp:A4, sz:.75},
+  tow:{mh:"tow", sides:1, stern:1, tw:1, asp:A4, sz:.9},
+  anchor:{anc:1, asp:["port","stbd"], sz:1.1},
+  aground:{anc:1, ar:["r","r"], asp:["port","stbd"], sz:1.1}
+};
+const TYPE_TXT = {
+  power:"One white masthead light plus sidelights: a power-driven vessel under 50 m.",
+  power50:"Two white masthead lights, the aft one higher: power-driven, 50 m or more. When the two line up vertically she is pointing straight at you.",
+  small:"An all-round white light plus sidelights: a small power boat under 12 m. Most ski-boats light up like this.",
+  sail:"Sidelights (and sternlight) but no white masthead light: a sailing vessel. Power gives way to sail.",
+  trawl:"Green over white, trawling at night.", fish:"Red over white, fishing at night.",
+  nuc:"Red over red, the captain is dead: not under command. Keep clear.",
+  ram:"Red-white-red: restricted in her ability to manoeuvre. Keep clear.",
+  cbd:"Three all-round reds in a vertical line: constrained by her draught. Don't impede her.",
+  pilot:"White over red, pilot ahead.",
+  tow:"Two white masthead lights in a vertical line means towing, with a tow of 200 m or less. From astern, a yellow towing light sits above the sternlight. Never pass between a tug and her tow.",
+  anchor:"Two all-round whites, the forward one higher: a vessel at anchor (50 m or more).",
+  aground:"Two all-round reds plus anchor lights: aground. She's in shallow water, so keep well away."
+};
+const ASP_TXT = {
+  head:"You see both sidelights (green on your left, red on your right), so she is heading straight at you.",
+  port:"You see her red (port) sidelight, so she is crossing from your right to your left.",
+  stbd:"You see her green (starboard) sidelight, so she is crossing from your left to your right.",
+  stern:"You're looking at her from astern: masthead and sidelights don't show aft."
+};
+const LC = {w:"#fff8e6", r:"#ff3b30", g:"#36ff8f", y:"#ffcc33", b:"#4a90ff"};
+const glowDefs = () => `<defs>${Object.entries(LC).map(([k, c]) => `<radialGradient id="gl-${k}"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset=".35" stop-color="${c}" stop-opacity=".25"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("")}
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1626"/><stop offset="1" stop-color="#101f33"/></linearGradient>
+<linearGradient id="nsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08121d"/><stop offset="1" stop-color="#03080d"/></linearGradient></defs>`;
+function lamp(x, y, c, s, WL) {
+  const ry = WL + (WL - y) * .55 + 6;
+  return `<ellipse cx="${x}" cy="${ry}" rx="${4 * s + 2}" ry="${16 * s + 6}" fill="${LC[c]}" opacity=".13"/>
+<circle cx="${x}" cy="${y}" r="${22 * s + 6}" fill="url(#gl-${c})"/><circle cx="${x}" cy="${y}" r="${3.2 * s + 1.6}" fill="${LC[c]}"/>`;
+}
+function stars(seed) { const r = mulberry(seed); let o = ""; for (let i = 0; i < 22; i++) o += `<circle cx="${(r() * 640).toFixed(0)}" cy="${(r() * 150).toFixed(0)}" r="${(r() * .9 + .3).toFixed(1)}" fill="#cfe2ff" opacity="${(r() * .35 + .1).toFixed(2)}"/>`; return o; }
+function lightsSVG(sc) {
+  const v = VS[sc.type], s = v.sz, WL = 236, cx = sc.cx ?? 320, L = [];
+  const H = h => WL - h * s;
+  let hull = "";
+  const hullCol = "#0d1a27";
+  if (sc.asp === "head" || sc.asp === "stern") {
+    const w = (v.sail ? 18 : 34) * s;
+    hull = `<path d="M${cx - w} ${H(14)} L${cx + w} ${H(14)} L${cx + w * .6} ${WL} L${cx - w * .6} ${WL}Z" fill="${hullCol}"/>`;
+    if (sc.asp === "head") {
+      if (v.sides) { const d = (v.sail ? 13 : 26) * s; L.push([cx - d, H(24), "g"], [cx + d, H(24), "r"]); }
+      if (v.mh === 1) L.push([cx, H(62), "w"]);
+      if (v.mh === 2) L.push([cx, H(62), "w"], [cx, H(96), "w"]);
+      if (v.mh === "tow") L.push([cx, H(62), "w"], [cx, H(80), "w"]);
+      if (v.arw) L.push([cx, H(50), "w"]);
+    } else {
+      if (v.stern) L.push([cx, H(20), "w"]);
+      if (v.tw) L.push([cx, H(36), "y"]);
+    }
+    if (v.ar) { const base = v.mh === 2 ? 122 : v.mh ? 100 : 62; v.ar.slice().reverse().forEach((c, i) => L.push([cx, H(base + i * 21), c])); }
+  } else {
+    const dir = sc.asp === "stbd" ? 1 : -1, len = 112 * s;
+    const bow = cx + dir * len, st = cx - dir * len;
+    hull = `<path d="M${st} ${H(22)} L${bow - dir * 14 * s} ${H(22)} L${bow} ${H(30)} L${bow - dir * 30 * s} ${WL} L${st + dir * 6 * s} ${WL}Z" fill="${hullCol}"/>`;
+    if (v.sail) hull += `<path d="M${cx + dir * 8 * s} ${H(150)} L${cx + dir * 8 * s} ${H(26)} L${cx + dir * 78 * s} ${H(28)}Z M${cx + dir * 2 * s} ${H(140)} L${cx + dir * 2 * s} ${H(30)} L${cx - dir * 70 * s} ${H(30)}Z" fill="#0f1d2b"/>`;
+    if (v.sides) L.push([cx + dir * len * .55, H(24), sc.asp === "stbd" ? "g" : "r"]);
+    if (v.mh === 1) L.push([cx + dir * len * .45, H(62), "w"]);
+    if (v.mh === "tow") L.push([cx + dir * len * .45, H(62), "w"], [cx + dir * len * .45, H(80), "w"]);
+    if (v.mh === 2) L.push([cx + dir * len * .5, H(58), "w"], [cx - dir * len * .3, H(92), "w"]);
+    if (v.arw) L.push([cx - dir * len * .6, H(50), "w"]);
+    if (v.anc) L.push([cx + dir * len * .85, H(48), "w"], [cx - dir * len * .85, H(26), "w"]);
+    if (v.ar) { const base = v.mh === 2 ? 122 : v.mh ? 100 : 62; v.ar.slice().reverse().forEach((c, i) => L.push([cx, H(base + i * 21), c])); }
+    if (!v.sail) L.filter(l => l[1] < H(32)).forEach(l => { hull += `<rect x="${(l[0] - 2).toFixed(1)}" y="${l[1].toFixed(1)}" width="4" height="${(H(22) - l[1]).toFixed(1)}" fill="${hullCol}"/>`; });
+  }
+  if ((sc.asp === "head" || sc.asp === "stern") && L.length) { const top = Math.min(...L.map(l => l[1])); if (top < H(30)) hull += `<rect x="${cx - 2}" y="${top.toFixed(1)}" width="4" height="${(H(14) - top).toFixed(1)}" fill="${hullCol}"/>`; }
+  const you = sc.you ? `<path d="M320 300 L268 360 L372 360Z" fill="#0b1724" stroke="#2a4157" stroke-width="2"/><text x="320" y="350" text-anchor="middle" fill="#7f9ab3" font-size="14" font-family="Barlow,sans-serif" font-weight="600">YOU</text>` : "";
+  return `<svg viewBox="${sc.vb || "0 0 640 360"}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Night scene showing a vessel's navigation lights">${glowDefs()}
+<rect width="640" height="226" fill="url(#sky)"/>${stars(sc.seed || 7)}<rect y="226" width="640" height="134" fill="url(#nsea)"/>
+<path d="M0 226 H640" stroke="#1b2c40" stroke-width="1"/>${hull}${L.map(l => lamp(l[0].toFixed(1), l[1].toFixed(1), l[2], s, WL)).join("")}${you}</svg>`;
+}
+const ACT = {
+  standon:"Stand on: hold course and speed (but keep watching her)", giveway:"Give way: alter to starboard and pass astern of her",
+  head:"Both alter to starboard and pass port to port", port:"Alter to port and cross ahead of her",
+  sail:"Give way: power gives way to sail", overtake:"Keep clear: you are the overtaking vessel"
+};
+const ACT_EXP = {
+  giveway:"Red on your starboard bow means she has you on her port side, so you are the give-way vessel (Rule 15). Turn to starboard early and pass astern. 'If to starboard red appear, 'tis your duty to keep clear.'",
+  standon:"Green on your port bow means she has you on her starboard side and must give way (Rule 15). Hold course and speed (Rule 17), but act if she doesn't.",
+  head:"Masthead light and both sidelights dead ahead means head-on. Both alter to starboard (Rule 14).",
+  sail:"No white masthead light means a sailing vessel. As a power-driven vessel you give way (Rule 18), whichever side she's on.",
+  overtake:"Only her sternlight is showing, so you're coming up from astern. You're overtaking and must keep clear (Rule 13)."
+};
+function genAction(r) {
+  const type = pick(["power", "power", "power50", "small", "sail", "sail"], r);
+  let asp = pick(["head", "port", "stbd", "port", "stbd", "stern"], r);
+  if (asp === "stern" && type === "small") asp = "port";
+  const cx = asp === "port" ? 468 : asp === "stbd" ? 172 : 320;
+  const key = asp === "stern" ? "overtake" : type === "sail" ? "sail" : asp === "head" ? "head" : asp === "port" ? "giveway" : "standon";
+  const sc = {type, asp, cx, you:1, seed:Math.floor(r() * 1e6)};
+  let svg;
+  if (asp === "stern") svg = sternOnly(sc); else svg = lightsSVG(sc);
+  const where = asp === "port" ? "on your starboard bow" : asp === "stbd" ? "on your port bow" : "dead ahead";
+  return {t:"lights", kind:"lights", q:`You're a power-driven vessel. These lights are ${where}, the bearing is steady and the range is closing. What do you do?`,
+    opts:[ACT[key], ...shuffle(Object.keys(ACT).filter(k => k !== key), r).slice(0, 3).map(k => ACT[k])],
+    media:`<div class="scene">${svg}</div>`, exp:ACT_EXP[key]};
+}
+function sternOnly(sc) { return lightsSVG({...sc, type:"power", asp:"stern"}); }
+function genLight(r, gi, mode = "mix") {
+  if (mode === "action" || (mode === "mix" && r() < .3)) return genAction(r);
+  const types = Object.keys(VS).filter(k => !(VS[k].g > gi));
+  const type = pick(types, r), asp = pick(VS[type].asp, r);
+  const ex = new Set([type, ...(VS[type].ex || [])]);
+  const svg = lightsSVG({type, asp, seed:Math.floor(r() * 1e6), vb:"80 28 480 270"});
+  return {t:"lights", kind:"lights", q:"At night you see these lights. What is she?",
+    opts:[VT[type], ...shuffle(types.filter(k => !ex.has(k)), r).slice(0, 3).map(k => VT[k])],
+    media:`<div class="scene">${svg}</div>`, exp:TYPE_TXT[type] + " " + (VS[type].anc ? "All-round lights look the same from any direction." : ASP_TXT[asp])};
+}
+
+/* ================= day shapes ================= */
+const SHP = {
+  anchor:{n:"At anchor", sh:["ball"], e:"One black ball forward means at anchor (Rule 30)."},
+  nuc:{n:"Not under command", sh:["ball","ball"], e:"Two balls means not under command (Rule 27), the same idea as two red lights."},
+  ram:{n:"Restricted in her ability to manoeuvre", sh:["ball","dia","ball"], e:"Ball, diamond, ball means restricted in her ability to manoeuvre (Rule 27), matching the red-white-red lights."},
+  cbd:{n:"Constrained by her draught", sh:["cyl"], g:2, e:"A cylinder means constrained by her draught (Rule 28)."},
+  aground:{n:"Aground", sh:["ball","ball","ball"], e:"Three balls means aground (Rule 30)."},
+  fish:{n:"Engaged in fishing", sh:["cdn","cup"], e:"Two cones points together (an hourglass) means engaged in fishing (Rule 26). Under 20 m she may show a basket instead."},
+  motor:{n:"Sailing vessel also using her engine", sh:["cdn"], sail:1, e:"A cone point down, forward, means she's motor-sailing (Rule 25). She counts as a power-driven vessel."},
+  towlong:{n:"Towing, with a tow longer than 200 m", sh:["dia"], g:2, e:"A diamond means a tow longer than 200 m (Rule 24)."},
+  dive:{n:"Diving operations: keep clear and go slow", flag:1, e:"Rigid flag 'A' at least 1 m high means divers down (Rule 27). Common off SA dive sites."}
+};
+function shapeSVG(k) {
+  const v = SHP[k]; let o = "", y = 52;
+  const sh = {
+    ball:() => { const s = `<circle cx="300" cy="${y + 13}" r="13"/>`; y += 32; return s; },
+    dia:() => { const s = `<path d="M300 ${y} L314 ${y + 16} L300 ${y + 32} L286 ${y + 16}Z"/>`; y += 38; return s; },
+    cyl:() => { const s = `<rect x="289" y="${y}" width="22" height="34" rx="2"/>`; y += 40; return s; },
+    cdn:() => { const s = `<path d="M285 ${y} L315 ${y} L300 ${y + 26}Z"/>`; y += 28; return s; },
+    cup:() => { const s = `<path d="M300 ${y} L315 ${y + 26} L285 ${y + 26}Z"/>`; y += 32; return s; }
+  };
+  let boat;
+  if (v.flag) {
+    boat = `<path d="M250 252 L380 252 L370 272 L262 272Z" fill="#e3572b"/><rect x="306" y="150" width="4" height="104" fill="#333"/>
+<path d="M310 150 h28 v40 h-28Z" fill="#fff" stroke="#999"/><path d="M338 150 h34 l-14 20 l14 20 h-34Z" fill="#1f4fae"/>`;
+  } else {
+    const mastX = v.sail ? 300 : 300;
+    boat = `<path d="M160 236 L440 236 L470 228 L452 272 L178 272Z" fill="#46596b"/><rect x="250" y="208" width="90" height="28" fill="#5d7084"/>
+<rect x="${mastX - 2}" y="40" width="4" height="196" fill="#2e3b48"/>`;
+    if (v.sail) boat += `<path d="M304 44 L304 228 L420 228Z" fill="#f5f7fa" opacity=".95"/><path d="M296 60 L296 226 L200 226Z" fill="#f5f7fa" opacity=".9"/>`;
+    o = v.sh.map(x => sh[x]()).join("");
+  }
+  return `<svg viewBox="0 0 600 338" role="img" aria-label="Daytime vessel showing day shapes"><defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d3f0"/><stop offset="1" stop-color="#e4f2fb"/></linearGradient></defs>
+<rect width="600" height="250" fill="url(#dsky)"/><rect y="250" width="600" height="88" fill="#2c6e98"/><path d="M0 262 Q150 256 300 262 T600 262" stroke="#4c8bb3" fill="none" stroke-width="3"/>
+${boat}<g fill="#0d0d0d">${o}</g></svg>`;
+}
+function genShape(r, gi) {
+  const keys = Object.keys(SHP).filter(k => !(SHP[k].g > gi)), k = pick(keys, r);
+  return {t:"lights", kind:"shapes", q:"By day you see this. What does it mean?",
+    opts:[SHP[k].n, ...shuffle(keys.filter(x => x !== k), r).slice(0, 3).map(x => SHP[x].n)],
+    media:`<div class="scene day">${shapeSVG(k)}</div>`, exp:SHP[k].e};
+}
+
+/* ================= sound signals ================= */
+const CTX = {
+  sight:"Two vessels in sight of each other. She sounds:", bend:"Approaching a blind bend in a channel, you hear:",
+  over:"In a narrow channel, the vessel astern of you sounds:", agree:"In a narrow channel, the vessel being overtaken replies:",
+  fog:"Thick fog. Repeating every 2 minutes or less, you hear:", fogb:"Thick fog. Repeating about every minute, you hear:"
+};
+const SOUNDS = [
+  {p:"s", c:"sight", m:"I am altering my course to starboard", e:"One short: turning right (Rule 34)."},
+  {p:"ss", c:"sight", m:"I am altering my course to port", e:"Two short: turning left."},
+  {p:"sss", c:"sight", m:"I am operating astern propulsion", e:"Three short: engines astern."},
+  {p:"sssss", c:"sight", m:"I doubt your intentions: are you taking enough action?", e:"Five or more short: the 'wake up!' signal (Rule 34(d))."},
+  {p:"L", c:"bend", m:"A vessel is approaching the bend from the other side", e:"One prolonged at a bend (Rule 34(e)). Answer with one prolonged."},
+  {p:"LLs", c:"over", m:"I intend to overtake you on your starboard side", g:2, e:"Two prolonged, one short (Rule 34(c))."},
+  {p:"LLss", c:"over", m:"I intend to overtake you on your port side", g:2, e:"Two prolonged, two short."},
+  {p:"LsLs", c:"agree", m:"I agree to be overtaken", g:2, e:"Morse 'C': prolonged, short, prolonged, short."},
+  {p:"L", c:"fog", m:"Power-driven vessel making way", e:"One prolonged every 2 minutes or less (Rule 35(a))."},
+  {p:"LL", c:"fog", m:"Power-driven vessel underway but stopped", e:"Two prolonged: underway, not making way (Rule 35(b))."},
+  {p:"Lss", c:"fog", m:"Sailing, fishing, NUC, RAM, CBD or towing vessel", e:"One prolonged, two short: the catch-all for 'special' vessels (Rule 35(c))."},
+  {p:"Lsss", c:"fog", m:"Manned vessel being towed", g:2, e:"One prolonged, three short (Rule 35(e))."},
+  {p:"B", c:"fogb", m:"Vessel at anchor", e:"Rapid ringing of a bell for about 5 seconds every minute (Rule 35(g))."},
+  {p:"3B3", c:"fogb", m:"Vessel aground", g:2, e:"Three strokes, rapid ringing, three strokes (Rule 35(h))."}
+];
+const patTxt = p => [...p].map(c => c === "s" ? "●" : c === "L" ? "▬" : c === "B" ? "bell 5 s" : "3 strokes").join(" ");
+let AC = null, NODES = [], TIMERS = [];
+function ac() {
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { AC = new C(); } catch (e) { return null; } }
+  if (AC.state === "suspended") AC.resume(); return AC;
+}
+function stopAudio() { NODES.forEach(n => { try { n.stop(); } catch (e) {} }); NODES = []; TIMERS.forEach(clearTimeout); TIMERS = []; $$(".wave i.on").forEach(i => i.classList.remove("on")); }
+function horn(t, d) {
+  const a = AC, g = a.createGain(), f = a.createBiquadFilter();
+  f.type = "lowpass"; f.frequency.value = 1150; f.Q.value = .8;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.3, t + .06); g.gain.setValueAtTime(.3, t + d - .08); g.gain.linearRampToValueAtTime(0, t + d);
+  [[146, "sawtooth", .5], [148.6, "sawtooth", .45], [292, "square", .1], [219, "triangle", .2]].forEach(([fr, ty, vol]) => {
+    const o = a.createOscillator(), og = a.createGain(); o.type = ty; o.frequency.value = fr; og.gain.value = vol;
+    o.connect(og); og.connect(f); o.start(t); o.stop(t + d + .05); NODES.push(o);
+  });
+  f.connect(g); g.connect(a.destination);
+}
+function strike(t, vol = .35) {
+  const a = AC;
+  [[880, 1, 1.4], [2160, .45, .7], [3350, .25, .4], [4700, .12, .25]].forEach(([fr, amp, dec]) => {
+    const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.value = fr;
+    g.gain.setValueAtTime(vol * amp, t); g.gain.exponentialRampToValueAtTime(.0001, t + dec);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dec + .05); NODES.push(o);
+  });
+}
+function playPattern(p, waveEl) {
+  const a = ac(); if (!a) { toast("Sound isn't supported in this browser"); return; }
+  stopAudio(); const sp = S.fast ? .5 : 1; let t = a.currentTime + .12; const segs = $$("i", waveEl);
+  [...p].forEach((c, k) => {
+    let d;
+    if (c === "s") { d = 1 * sp; horn(t, d); }
+    else if (c === "L") { d = 4.5 * sp; horn(t, d); }
+    else if (c === "B") { d = 5 * sp; for (let x = 0; x < d; x += .13) strike(t + x, .22); }
+    else { d = 2.1; for (let i = 0; i < 3; i++) strike(t + i * .8, .45); }
+    const start = (t - a.currentTime) * 1000, seg = segs[k];
+    TIMERS.push(setTimeout(() => seg && seg.classList.add("on"), start), setTimeout(() => seg && seg.classList.remove("on"), start + d * 1000));
+    t += d + (c === "L" ? 1.2 : .9) * sp;
+  });
+}
+const PLAY_ICO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>`;
+function genSound(r, gi, filt = "all") {
+  let list = SOUNDS.filter(x => !(x.g > gi));
+  const pickFrom = filt === "fog" ? list.filter(x => x.c.startsWith("fog")) : filt === "sight" ? list.filter(x => !x.c.startsWith("fog")) : list;
+  const s = pick(pickFrom, r);
+  const others = shuffle(list.filter(x => x.m !== s.m), r).slice(0, 3).map(x => x.m);
+  const segs = [...s.p].map(c => `<i style="width:${c === "s" ? 14 : c === "L" ? 54 : 40}px"></i>`).join("");
+  return {t:"sound", kind:"sounds", q:CTX[s.c], opts:[s.m, ...others],
+    media:`<div class="horn"><button class="play" type="button" aria-label="Play the signal">${PLAY_ICO}</button><div><div class="wave">${segs}</div><div class="small muted">Tap to play${S.fast ? " (quick timing)" : ". Short ≈ 1 s, prolonged ≈ 4–6 s"}</div></div></div>`,
+    reveal:`<div class="pattern">${patTxt(s.p)}</div>`, exp:s.e,
+    mount(card) { const w = $(".wave", card); $(".play", card).onclick = () => playPattern(s.p, w); if (AC && AC.state === "running") TIMERS.push(setTimeout(() => playPattern(s.p, w), 350)); },
+    unmount:stopAudio};
+}
+
+/* ================= buoys ================= */
+const BC = {k:"#151515", y:"#f0c000", r:"#d1312c", g:"#1d8a45", w:"#f4f4f4", b:"#2160c4"};
+const rep = (n, on, off) => Array.from({length:n}, () => [[on, 1], [off, 0]]).flat();
+const MARKS = [
+  {id:"port", n:"Port-hand lateral mark", body:"can", cols:["r"], top:"can", tc:"r", lc:"r", ch:"Fl R 4s", seq:[[.5, 1], [3.5, 0]], side:"Coming in from sea, keep it on your port (left) side"},
+  {id:"stbd", n:"Starboard-hand lateral mark", body:"cone", cols:["g"], top:"cone", tc:"g", lc:"g", ch:"Fl G 4s", seq:[[.5, 1], [3.5, 0]], side:"Coming in from sea, keep it on your starboard (right) side"},
+  {id:"n", n:"North cardinal mark", cols:["k","y"], top:"nn", lc:"w", ch:"VQ (continuous)", seq:[[.25, 1], [.25, 0]], side:"Pass to the north of it: the danger is to the south"},
+  {id:"e", n:"East cardinal mark", cols:["k","y","k"], top:"ee", lc:"w", ch:"VQ(3) 5s", seq:[...rep(3, .25, .25), [3.5, 0]], side:"Pass to the east of it: the danger is to the west"},
+  {id:"s", n:"South cardinal mark", cols:["y","k"], top:"ss", lc:"w", ch:"VQ(6)+LFl 10s", seq:[...rep(6, .25, .25), [.4, 0], [2, 1], [4.6, 0]], side:"Pass to the south of it: the danger is to the north"},
+  {id:"w", n:"West cardinal mark", cols:["y","k","y"], top:"ww", lc:"w", ch:"VQ(9) 10s", seq:[...rep(9, .25, .25), [5.5, 0]], side:"Pass to the west of it: the danger is to the east"},
+  {id:"iso", n:"Isolated danger mark", cols:["k","r","k"], top:"2ball", lc:"w", ch:"Fl(2) 5s", seq:[[.5, 1], [1, 0], [.5, 1], [3, 0]], side:"A small danger right under it with navigable water all round: give it a wide berth"},
+  {id:"safe", n:"Safe water mark", stripes:["r","w"], top:"ball", tc:"r", lc:"w", ch:"LFl 10s", seq:[[2, 1], [8, 0]], side:"Navigable water all round it (landfall or mid-channel)"},
+  {id:"spec", n:"Special mark", cols:["y"], top:"x", lc:"y", ch:"Fl Y 5s", seq:[[.5, 1], [4.5, 0]], side:"Not mainly for navigation: check the chart for what it marks"},
+  {id:"wreck", n:"Emergency wreck marking buoy", stripes:["b","y"], top:"plus", lc:"b", ch:"Al Bu/Y 3s", seq:[[1, "b"], [.5, 0], [1, "y"], [.5, 0]], side:"Keep well clear: a new wreck that isn't on the charts yet"},
+  {id:"pcs", n:"Preferred channel to starboard", body:"can", cols:["r","g","r"], top:"can", tc:"r", lc:"r", ch:"Fl(2+1) R 10s", seq:[[.5, 1], [.5, 0], [.5, 1], [1.5, 0], [.5, 1], [6.5, 0]], side:"Treat it as a port mark: the main channel carries on to starboard", g:2},
+  {id:"pcp", n:"Preferred channel to port", body:"cone", cols:["g","r","g"], top:"cone", tc:"g", lc:"g", ch:"Fl(2+1) G 10s", seq:[[.5, 1], [.5, 0], [.5, 1], [1.5, 0], [.5, 1], [6.5, 0]], side:"Treat it as a starboard mark: the main channel carries on to port", g:2}
+];
+function buoySVG(m, night, uid) {
+  const WL = 282, body = m.body || "pillar";
+  const shape = body === "can" ? `M104 ${WL} L104 176 Q150 164 196 176 L196 ${WL}Z` : body === "cone" ? `M98 ${WL} L150 150 L202 ${WL}Z` : `M92 ${WL} L120 142 L180 142 L208 ${WL}Z`;
+  const topY = body === "can" ? 168 : body === "cone" ? 150 : 142;
+  let fill = "";
+  if (m.stripes) { for (let i = 0; i < 10; i++) fill += `<rect x="${80 + i * 15}" y="120" width="15" height="180" fill="${BC[m.stripes[i % 2]]}"/>`; }
+  else { const n = m.cols.length, h = (WL - topY) / n; m.cols.forEach((c, i) => fill += `<rect x="80" y="${topY + i * h - (i ? 0 : 20)}" width="140" height="${h + (i ? 0 : 20) + 1}" fill="${BC[c]}"/>`); }
+  const cone = (up, y) => up ? `<path d="M132 ${y + 28} L168 ${y + 28} L150 ${y}Z"/>` : `<path d="M132 ${y} L168 ${y} L150 ${y + 28}Z"/>`;
+  const TM = {
+    nn:cone(1, 36) + cone(1, 72), ss:cone(0, 36) + cone(0, 72), ee:cone(1, 36) + cone(0, 72), ww:cone(0, 36) + cone(1, 72),
+    "2ball":`<circle cx="150" cy="50" r="13"/><circle cx="150" cy="84" r="13"/>`,
+    ball:`<circle cx="150" cy="72" r="17" fill="${BC.r}"/>`,
+    x:`<g fill="${BC.y}" stroke="#7a6200" stroke-width="1"><rect x="128" y="66" width="44" height="10" transform="rotate(45 150 71)"/><rect x="128" y="66" width="44" height="10" transform="rotate(-45 150 71)"/></g>`,
+    plus:`<g fill="${BC.y}" stroke="#7a6200" stroke-width="1"><rect x="145" y="48" width="10" height="46"/><rect x="127" y="66" width="46" height="10"/></g>`,
+    can:`<rect x="134" y="52" width="32" height="38" fill="${BC[m.tc]}"/>`,
+    cone:`<path d="M131 92 L169 92 L150 54Z" fill="${BC[m.tc]}"/>`
+  };
+  const ly = topY - 16;
+  const defs = `<defs><clipPath id="cl${uid}"><path d="${shape}"/></clipPath>${Object.entries(LC).map(([k, c]) => `<radialGradient id="bg${uid}${k}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset=".3" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join("")}</defs>`;
+  const bg = night ? `<rect width="300" height="340" fill="#050b12"/><rect y="${WL - 6}" width="300" height="70" fill="#07111b"/>`
+    : `<rect width="300" height="340" fill="#d4ebf8"/><rect y="${WL - 6}" width="300" height="70" fill="#2c6e98"/>`;
+  const bodyG = night ? `<path d="M0 ${WL - 4} Q75 ${WL - 8} 150 ${WL - 4} T300 ${WL - 4}" stroke="#0d1a26" stroke-width="2" fill="none"/>`
+    : `<g><rect x="148" y="40" width="4" height="${topY - 40}" fill="#3a3a3a"/><g fill="${BC.k}">${TM[m.top]}</g>
+<g clip-path="url(#cl${uid})">${fill}</g><path d="${shape}" fill="none" stroke="#0006" stroke-width="2"/>
+<rect x="80" y="${WL - 8}" width="140" height="16" rx="8" fill="#333"/></g><rect x="142" y="${ly - 6}" width="16" height="12" rx="3" fill="#222"/>`;
+  return `<svg viewBox="0 0 300 340" role="img" aria-label="${night ? "A light at night" : "A navigation buoy"}">${defs}${bg}${bodyG}
+<circle class="glow" cx="150" cy="${ly}" r="46" opacity="0"/><circle class="core" cx="150" cy="${ly}" r="6" opacity="0"/>
+<ellipse class="refl" cx="150" cy="${WL + 30}" rx="6" ry="26" opacity="0"/></svg>`;
+}
+function animateBuoy(wrap, m, uid) {
+  const svg = $("svg", wrap), glow = $(".glow", svg), core = $(".core", svg), refl = $(".refl", svg);
+  const period = m.seq.reduce((a, b) => a + b[0], 0), t0 = performance.now(); let last = -1;
+  const f = now => {
+    if (!svg.isConnected) return;
+    let t = ((now - t0) / 1000) % period, st = 0;
+    for (const [d, on] of m.seq) { if (t < d) { st = on; break; } t -= d; }
+    const c = st === 1 ? m.lc : st || null;
+    if (c !== last) {
+      last = c;
+      if (c) { glow.setAttribute("fill", `url(#bg${uid}${c})`); core.setAttribute("fill", LC[c]); refl.setAttribute("fill", LC[c]); }
+      glow.setAttribute("opacity", c ? 1 : 0); core.setAttribute("opacity", c ? 1 : 0); refl.setAttribute("opacity", c ? .25 : 0);
+    }
+    requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+}
+let UID = 0;
+function genBuoy(r, gi, mode = "mix") {
+  const marks = MARKS.filter(m => !(m.g > gi)), m = pick(marks, r);
+  const md = mode === "mix" ? pick(["day", "day", "night", "side"], r) : mode;
+  const uid = "b" + (++UID), night = md === "night";
+  const others = shuffle(marks.filter(x => x.id !== m.id), r).slice(0, 3);
+  const q = md === "night" ? "At night you see this light. Watch a full cycle. What is it?" : md === "side" ? "What does this mark tell you?" : "What is this mark?";
+  const opts = md === "side" ? [m.side, ...others.map(x => x.side)] : [m.n, ...others.map(x => x.n)];
+  return {t:"buoy", kind:"buoys", q, opts,
+    media:`<div class="buoybox"><div class="buoy">${buoySVG(m, night, uid)}</div></div>`,
+    reveal:`<p><b>${esc(m.n)}</b>. Light: <b>${esc(m.ch)}</b>. ${esc(m.side)}.</p>`, exp:"",
+    mount:night ? card => animateBuoy($(".buoy", card), m, uid) : undefined};
+}
+
+/* ================= question card ================= */
+const PRAISE = ["Correct.", "Spot on.", "Good call, skipper.", "Right.", "Nailed it."];
+let ACTIVE = null;
+function renderQ(el, it, o = {}) {
+  const order = shuffle(it.opts.map((t, i) => ({t, c:i === 0})));
+  el.innerHTML = `<div class="qcard">${o.bar || ""}<div class="qmeta"><span>${esc(o.meta || (TOPICS[it.t] || {}).name || "")}</span><span>${o.right || ""}</span></div>
+${it.media ? `<div class="media">${it.media}</div>` : ""}<div class="qtext">${esc(it.q)}</div>
+<div class="opts">${order.map((x, k) => `<button class="opt" type="button" data-k="${k}"><b>${"ABCD"[k]}</b><span>${esc(x.t)}</span></button>`).join("")}</div>
+<div class="after" hidden></div></div>`;
+  const card = el.firstElementChild, btns = $$(".opt", card), after = $(".after", card);
+  let done = false;
+  if (it.mount) it.mount(card);
+  const next = () => { if (it.unmount) it.unmount(); o.onNext && o.onNext(); };
+  const choose = k => {
+    if (done || k >= btns.length) return; done = true;
+    const ok = order[k].c;
+    btns.forEach((b, i) => { b.disabled = true; if (o.exam) { if (i === k) b.classList.add("sel"); } else if (order[i].c) b.classList.add("ok"); else if (i === k) b.classList.add("no"); });
+    o.onAnswer && o.onAnswer(ok, order[k].t);
+    if (o.exam) { setTimeout(next, 260); return; }
+    after.hidden = false;
+    after.innerHTML = `<div class="verdict ${ok ? "y" : "n"}">${ok ? pick(PRAISE) : "Not quite."}</div>${ok ? "" : `<div>Answer: <b>${esc(it.opts[0])}</b></div>`}${it.reveal || ""}${it.exp ? `<p>${esc(it.exp)}</p>` : ""}
+<div class="row"><button class="btn pri nx" type="button">${o.nextLabel || "Next question"}</button><span class="kbd">Enter</span></div>`;
+    const nx = $(".nx", after); nx.onclick = next;
+    if (matchMedia("(min-width:700px)").matches) nx.focus({preventScroll:true});
+  };
+  btns.forEach((b, k) => b.onclick = () => choose(k));
+  ACTIVE = {choose, next:() => { if (done && !o.exam) next(); }};
+}
+document.addEventListener("keydown", e => {
+  if (!ACTIVE || e.target.closest("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = "1234".indexOf(e.key) >= 0 ? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase());
+  if (k >= 0 && e.key.length === 1) { ACTIVE.choose(k); e.preventDefault(); }
+  else if (e.key === "Enter" && !(e.target.tagName === "BUTTON")) { ACTIVE.next(); }
+});
+
+/* ================= shared bits ================= */
+const sess = {};
+const sessStat = k => sess[k] || (sess[k] = {n:0, ok:0, streak:0, best:0});
+function bump(k, ok) { const s = sessStat(k); s.n++; if (ok) { s.ok++; s.streak++; s.best = Math.max(s.best, s.streak); } else s.streak = 0; }
+const statsHTML = (k, extra = "") => { const s = sessStat(k); return `<div class="stat"><b>${s.ok}/${s.n}</b><span>This session</span></div><div class="stat"><b>${s.streak}</b><span>Streak (best ${s.best})</span></div>${extra}`; };
+const chips = (list, cur, attr) => `<div class="chips" role="group">${list.map(([v, l]) => `<button class="chip" type="button" data-${attr}="${v}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("")}</div>`;
+const meterCls = p => p < 40 ? "lo" : p < 70 ? "mid" : "";
+const head = (title, sub) => `<div class="vhead"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div></div>`;
+
+/* ================= views ================= */
+const V = {};
+
+V.home = el => {
+  const g = grade(), pool = poolFor("all"), m = mastery(pool);
+  const [y, mo, d] = S.examDate.split("-").map(Number), exam = new Date(y, mo - 1, d), now = new Date(); now.setHours(0, 0, 0, 0);
+  const days = Math.round((exam - now) / 864e5);
+  const countTxt = days > 1 ? `<strong>${days}</strong><span>days to the exam</span>` : days === 1 ? `<strong>1</strong><span>day to go. Tomorrow's the day.</span>` : days === 0 ? `<strong>Today</strong><span>Exam day. Weak spots only.</span>` : `<strong>Done</strong><span>The exam date has passed. Change it below.</span>`;
+  const topics = Object.keys(TOPICS).map(t => ({t, n:TOPICS[t].name, list:poolFor(t)})).filter(x => x.list.length).map(x => ({...x, p:mastery(x.list)}));
+  const vis = [["lights", "Night lights & shapes", "lights"], ["sounds", "Sound signals (audio)", "sounds"], ["buoys", "Buoys by day & night", "buoys"]].map(([k, n, h]) => ({h, n, p:genMastery(k) }));
+  const rows = [...topics.map(x => ({h:"drill-" + x.t, n:x.n, p:x.p})), ...vis].sort((a, b) => a.p - b.p);
+  const weak = poolFor("weak").length;
+  const plan = [
+    [-5, "Get set up", "Pick your grade, send the link to the crew, and take one mock exam cold to find your weak spots."],
+    [-4, "Rules of the road", "Drill: Rules, Lights, Sound signals. Then 15 minutes of Night lights and Sounds."],
+    [-3, "Buoyage & navigation", "Buoys by day and night until you can count cardinal flashes. Drill Buoyage, Navigation and Tides."],
+    [-2, "Weather, emergencies, seamanship", "Drill those three. In the evening, run a Crew quiz with the group."],
+    [-1, "Law, gear, engines, first aid", "Drill them, then a full mock exam. Aim to pass every section, not just the total."],
+    [0, "Exam morning", "Weak-spot drill only. Skim the cram notes. Eat breakfast."]
+  ];
+  const dname = off => { const x = new Date(exam); x.setDate(x.getDate() + off); return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][x.getDay()] + " " + x.getDate(); };
+  const sc = lightsSVG({type:pick(["trawl", "pilot", "power50", "ram", "fish", "tow", "nuc"]), asp:pick(["head", "port", "stbd"]), seed:9, vb:"150 84 340 191"});
+  el.innerHTML = `<div class="chart band"><div class="wrap hero">
+<div><h1>Skipper exam cram</h1><div class="count">${countTxt}</div>
+<p class="lead">Built for <b>${esc(g.name)}</b>. Short drills that come back to what you get wrong, plus night lights, horn signals and buoys you can see and hear.</p>
+<div class="row"><a class="btn pri" href="#drill-all">Start a drill</a><a class="btn" href="#exam">Mock exam</a><button class="btn" type="button" id="share">Send to the crew</button></div>
+<textarea class="copybox" id="sharebox" hidden readonly></textarea></div>
+<a class="scene" href="#lights" aria-label="Open the night lights trainer">${sc}<div class="cap"><span>What is she? Tap to train night lights</span></div></a>
+</div></div>
+<div class="wrap band grid2">
+<section><h2>How ready you are</h2>
+<div class="ready"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="var(--mag)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(2.639 * m).toFixed(1)} 264" transform="rotate(-90 50 50)"/><text x="50" y="59" text-anchor="middle">${m}%</text></svg>
+<div><b>${pool.length} questions</b> for your grade. ${S.ans} answered so far${weak ? `, <a href="#drill-weak">${weak} weak spots to fix</a>` : ""}.<div class="small muted">Weakest topics first. Tap one to drill it.</div></div></div>
+<div class="tbars">${rows.map(x => `<a class="tbar" href="#${x.h}"><span>${esc(x.n)}</span><span class="meter"><i class="${meterCls(x.p)}" style="width:${Math.max(2, x.p)}%"></i></span><em>${x.p}%</em></a>`).join("")}</div>
+</section>
+<section><h2>The plan to exam day</h2>
+<ol class="plan">${plan.map(([off, t, txt]) => { const st = days === -off ? "now" : days < -off ? "past" : ""; return `<li class="${st}"><b>${dname(off)}</b><div><b>${t}</b><div class="small">${txt}</div></div></li>`; }).join("")}</ol>
+<div class="field" style="margin-top:12px"><label for="edate" class="small muted">Exam date</label><input type="date" id="edate" value="${esc(S.examDate)}"></div>
+</section></div>
+<div class="wrap"><h2 style="margin-bottom:12px">Ways to study</h2><div class="modes">
+<a class="mode" href="#drill-all"><b>Smart drill</b><span>Questions you miss come back sooner. Mixes all topics.</span></a>
+<a class="mode" href="#lights"><b>Night lights</b><span>Read real light patterns, then decide: give way or stand on?</span></a>
+<a class="mode" href="#sounds"><b>Sound signals</b><span>Hear the horn and bell. Fog vs in-sight signals.</span></a>
+<a class="mode" href="#buoys"><b>Buoys</b><span>Shapes by day, flash counts by night.</span></a>
+<a class="mode" href="#exam"><b>Mock exam</b><span>Sectioned like the real paper. Send the same paper to your mates.</span></a>
+<a class="mode" href="#crew"><b>Crew quiz</b><span>Pass the phone around the braai. Scoreboard included.</span></a>
+<a class="mode" href="#notes"><b>Cram notes</b><span>One-page summaries and memory hooks for every topic.</span></a>
+</div></div>`;
+  $("#share", el).onclick = () => copyText(`Skipper exam cram for the ${g.name} on ${exam.toLocaleDateString("en-ZA", {weekday:"long", day:"numeric", month:"long"})}: ${location.href.split("#")[0]}`, $("#sharebox", el));
+  $("#edate", el).onchange = e => { if (e.target.value) { S.examDate = e.target.value; save(); route(); } };
+};
+
+let drillTopic = "all", lastId = null;
+V.drill = (el, arg) => {
+  if (arg && (TOPICS[arg] || arg === "weak" || arg === "all")) drillTopic = arg;
+  const list = poolFor(drillTopic), weakN = poolFor("weak").length;
+  const opts = [["all", "All topics"], ["weak", `Weak spots (${weakN})`], ...Object.keys(TOPICS).filter(t => poolFor(t).length).map(t => [t, TOPICS[t].name])];
+  el.innerHTML = `<div class="wrap">${head("Smart drill", "Get one wrong and it comes back within a few questions. Get it right a few times in a row and it backs off. Answer with 1–4 on a keyboard.")}
+${chips(opts, drillTopic, "t")}<div class="qwrap"><div id="q"></div><aside class="side" id="side"></aside></div></div>`;
+  $$(".chip", el).forEach(c => c.onclick = () => { location.hash = "drill-" + c.dataset.t; });
+  const side = $("#side", el);
+  const paintSide = () => { side.innerHTML = statsHTML("drill", `<div class="stat"><b>${mastery(poolFor(drillTopic))}%</b><span>Mastery: ${esc(drillTopic === "all" ? "all topics" : drillTopic === "weak" ? "weak spots" : TOPICS[drillTopic].name)}</span></div>`); };
+  const go = () => {
+    const l = poolFor(drillTopic);
+    if (!l.length) { $("#q", el).innerHTML = `<div class="qcard"><h3>No weak spots right now.</h3><p class="muted">Nothing you've missed is still unlearned. Drill all topics to find more.</p><a class="btn pri" href="#drill-all">Drill all topics</a></div>`; paintSide(); return; }
+    const it = nextItem(l, lastId); lastId = it.id;
+    const b = S.box[it.id];
+    renderQ($("#q", el), it, {right:b ? (b.w ? `missed ${b.w}×` : `seen ${b.n}×`) : "new",
+      onAnswer:ok => { record(it.id, ok); bump("drill", ok); paintSide(); }, onNext:go});
+    paintSide();
+  };
+  go();
+};
+
+let lightMode = "mix";
+V.lights = (el, arg) => {
+  if (["mix", "id", "action", "shapes"].includes(arg)) lightMode = arg;
+  el.innerHTML = `<div class="wrap">${head("Night lights & day shapes", "Read the lights the way you will on the water: work out what she is, which way she's heading, and what you do about it.")}
+${chips([["mix", "Mixed"], ["id", "What is she?"], ["action", "What do I do?"], ["shapes", "Day shapes"]], lightMode, "m")}
+<div class="qwrap"><div id="q"></div><aside class="side" id="side"></aside></div></div>`;
+  $$(".chip", el).forEach(c => c.onclick = () => { location.hash = "lights-" + c.dataset.m; });
+  const side = $("#side", el), gi = grade().gi;
+  const go = () => {
+    const it = lightMode === "shapes" ? genShape(rnd, gi) : lightMode === "mix" && rnd() < .25 ? genShape(rnd, gi) : genLight(rnd, gi, lightMode === "mix" ? "mix" : lightMode);
+    renderQ($("#q", el), it, {onAnswer:ok => { recordGen("lights", ok); bump("lights", ok); side.innerHTML = statsHTML("lights"); }, onNext:go});
+    side.innerHTML = statsHTML("lights");
+  };
+  go();
+};
+
+let soundMode = "all";
+V.sounds = (el, arg) => {
+  if (["all", "sight", "fog"].includes(arg)) soundMode = arg;
+  el.innerHTML = `<div class="wrap">${head("Sound signals", "Turn the volume up and press play. Count the blasts, notice short against prolonged, and check the situation: in sight or in fog.")}
+${chips([["all", "All signals"], ["sight", "In sight / channels"], ["fog", "In fog"]], soundMode, "m")}
+<div class="qwrap"><div id="q"></div><aside class="side"><div id="side" class="side"></div>
+<label class="stat" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="fast" ${S.fast ? "checked" : ""} style="width:22px;height:22px"> <span>Quick timing (half length) for faster reps</span></label></aside></div></div>`;
+  $$(".chip", el).forEach(c => c.onclick = () => { location.hash = "sounds-" + c.dataset.m; });
+  $("#fast", el).onchange = e => { S.fast = e.target.checked; save(); };
+  const side = $("#side", el), gi = grade().gi;
+  const go = () => {
+    const it = genSound(rnd, gi, soundMode);
+    renderQ($("#q", el), it, {onAnswer:ok => { recordGen("sounds", ok); bump("sounds", ok); side.innerHTML = statsHTML("sounds"); }, onNext:go});
+    side.innerHTML = statsHTML("sounds");
+  };
+  go();
+};
+
+let buoyMode = "mix";
+V.buoys = (el, arg) => {
+  if (["mix", "day", "night", "side"].includes(arg)) buoyMode = arg;
+  el.innerHTML = `<div class="wrap">${head("Buoys: IALA Region A", "South Africa is Region A: red to port coming in from sea. By night, all you get is the light, so count the flashes.")}
+${chips([["mix", "Mixed"], ["day", "By day"], ["night", "By night"], ["side", "Which side?"]], buoyMode, "m")}
+<div class="qwrap"><div id="q"></div><aside class="side" id="side"></aside></div></div>`;
+  $$(".chip", el).forEach(c => c.onclick = () => { location.hash = "buoys-" + c.dataset.m; });
+  const side = $("#side", el), gi = grade().gi;
+  const go = () => {
+    const it = genBuoy(rnd, gi, buoyMode);
+    renderQ($("#q", el), it, {onAnswer:ok => { recordGen("buoys", ok); bump("buoys", ok); side.innerHTML = statsHTML("buoys"); }, onNext:go});
+    side.innerHTML = statsHTML("buoys");
+  };
+  go();
+};
+
+/* ---------- mock exam ---------- */
+function buildExam(gid, seed) {
+  const g = GRADES.find(x => x.id === gid) || grade(), r = mulberry(seed * 31 + g.gi);
+  const pool = ITEMS.filter(i => allowed(i.g, g.gi));
+  const sec = s => shuffle(pool.filter(i => TOPICS[i.t].sec === s), r);
+  const tag = (arr, s) => arr.map(x => ({...x, sec:s}));
+  return [
+    ...tag(shuffle([...sec(1).slice(0, 14), genBuoy(r, g.gi, "day"), genBuoy(r, g.gi, "side")], r), 1),
+    ...tag(shuffle([...sec(2).slice(0, 13), genLight(r, g.gi, "id"), genLight(r, g.gi, "action"), genShape(r, g.gi)], r), 2),
+    ...tag(sec(3).slice(0, 8), 3),
+    ...tag(sec(4).slice(0, 8), 4)
+  ];
+}
+let EX = null;
+V.exam = (el, arg) => {
+  const parts = (arg || "").split("-"); // exam-<grade>-<seed>
+  if (parts[0] && GRADES.some(g => g.id === parts[0]) && /^\d+$/.test(parts[1] || "")) {
+    const key = parts[0] + "-" + parts[1];
+    if (!EX || EX.key !== key) EX = {key, gid:parts[0], seed:+parts[1], qs:null, i:0, ans:[], t0:0, challenge:true};
+  }
+  if (!EX || (!EX.qs && !EX.challenge)) return examIntro(el);
+  if (!EX.qs) return examIntro(el, true);
+  if (EX.i >= EX.qs.length) return examResult(el);
+  examRun(el);
+};
+function examIntro(el, challenged) {
+  const g = challenged ? GRADES.find(x => x.id === EX.gid) : grade();
+  const hist = S.exams.slice(-5).reverse();
+  el.innerHTML = `<div class="wrap">${head(challenged ? "You've been challenged" : "Mock exam", challenged ? `Someone sent you paper <b>#${EX.seed}</b> for the <b>${esc(g.name)}</b>. Everyone who opens this link gets the same questions.` : `A full written paper for the <b>${esc(g.name)}</b>, sectioned like the SAMSA theory exam. No feedback until the end, just like the real thing.`)}
+<div class="grid2"><div class="qcard">
+<table class="t"><thead><tr><th>Section</th><th>Questions</th><th>Pass mark</th></tr></thead><tbody>
+<tr><td>1. ${SECTIONS[1].name}</td><td>16</td><td>60%</td></tr><tr><td>2. ${SECTIONS[2].name}</td><td>16</td><td>60%</td></tr>
+<tr><td>3. ${SECTIONS[3].name}</td><td>8</td><td>50%</td></tr><tr><td>${SECTIONS[4].name}</td><td>8</td><td>60%</td></tr></tbody></table>
+<p class="small muted">To pass you need every section's pass mark, not just a good total. Pass marks follow SAMSA Marine Notice 13; the question mix is our own.</p>
+<div class="row"><button class="btn mag" type="button" id="start">Start the exam</button>${challenged ? `<a class="btn" href="#exam" id="own">Take a fresh paper instead</a>` : ""}</div></div>
+<div><h3>Recent results</h3>${hist.length ? `<div class="review">${hist.map(h => `<div><b class="${h.pass ? "pass" : "fail"}">${h.pass ? "PASS" : "FAIL"} · ${h.pc}%</b><span class="small muted">${esc((GRADES.find(x => x.id === h.g) || {}).name || "")} · paper #${h.seed} · ${new Date(h.d).toLocaleDateString("en-ZA", {weekday:"short", day:"numeric", month:"short"})}</span></div>`).join("")}</div>` : `<p class="muted">No exams yet. Take one cold to see where you stand.</p>`}</div></div></div>`;
+  $("#start", el).onclick = () => {
+    if (!challenged) { const seed = Math.floor(10000 + rnd() * 89999); EX = {key:S.grade + "-" + seed, gid:S.grade, seed, i:0, ans:[]}; }
+    EX.qs = buildExam(EX.gid, EX.seed); EX.i = 0; EX.ans = []; EX.t0 = Date.now();
+    location.hash = "exam-" + EX.gid + "-" + EX.seed; route();
+  };
+  const own = $("#own", el); if (own) own.onclick = e => { e.preventDefault(); EX = null; location.hash = "exam"; route(); };
+}
+function examRun(el) {
+  const q = EX.qs[EX.i], n = EX.qs.length;
+  el.innerHTML = `<div class="wrap">${head("Mock exam", `Paper #${EX.seed}. ${esc(SECTIONS[q.sec].name)}.`)}<div class="qwrap"><div id="q"></div>
+<aside class="side"><div class="stat"><b id="clock">0:00</b><span>Elapsed</span></div><div class="stat"><b>${EX.i + 1}/${n}</b><span>Question</span></div><button class="btn sm" type="button" id="quit">Abandon exam</button></aside></div></div>`;
+  renderQ($("#q", el), q, {exam:true, bar:`<div class="pbar"><i style="width:${(100 * EX.i / n).toFixed(1)}%"></i></div>`, right:`Section ${q.sec === 4 ? "FA" : q.sec}`,
+    onAnswer:(ok, chosen) => { EX.ans[EX.i] = {ok, chosen}; }, onNext:() => { EX.i++; if (EX.i >= n) finishExam(); route(); }});
+  const clk = $("#clock", el), tick = () => { if (!clk.isConnected) return; const s = Math.floor((Date.now() - EX.t0) / 1000); clk.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; setTimeout(tick, 1000); }; tick();
+  $("#quit", el).onclick = e => { const b = e.target; if (b.dataset.sure) { EX = null; location.hash = "exam"; route(); } else { b.dataset.sure = 1; b.textContent = "Tap again to abandon"; } };
+}
+function examScore() {
+  const by = {};
+  EX.qs.forEach((q, i) => { const s = by[q.sec] || (by[q.sec] = {n:0, ok:0}); s.n++; if (EX.ans[i] && EX.ans[i].ok) s.ok++; });
+  Object.entries(by).forEach(([k, s]) => { s.pc = Math.round(100 * s.ok / s.n); s.pass = s.pc >= SECTIONS[k].pass; });
+  const tot = EX.ans.filter(a => a && a.ok).length, pc = Math.round(100 * tot / EX.qs.length);
+  return {by, tot, pc, pass:Object.values(by).every(s => s.pass)};
+}
+function finishExam() {
+  EX.qs.forEach((q, i) => { if (q.id) record(q.id, !!(EX.ans[i] && EX.ans[i].ok)); else if (q.kind) recordGen(q.kind, !!(EX.ans[i] && EX.ans[i].ok)); });
+  const sc = examScore(); EX.mins = Math.round((Date.now() - EX.t0) / 60000);
+  S.exams.push({d:Date.now(), g:EX.gid, seed:EX.seed, pc:sc.pc, pass:sc.pass}); S.exams = S.exams.slice(-20); save();
+}
+function examResult(el) {
+  const sc = examScore(), g = GRADES.find(x => x.id === EX.gid), link = location.href.split("#")[0] + "#exam-" + EX.gid + "-" + EX.seed;
+  const wrong = EX.qs.map((q, i) => ({q, a:EX.ans[i]})).filter(x => !x.a || !x.a.ok);
+  const msg = `Skipper mock exam, ${g.name}, paper #${EX.seed}: ${sc.tot}/${EX.qs.length} (${sc.pc}%), ${sc.pass ? "PASS" : "not yet"}. Same paper, beat me: ${link}`;
+  el.innerHTML = `<div class="wrap">${head("Results", `Paper #${EX.seed} · ${esc(g.name)} · ${EX.mins || 0} min`)}
+<div class="grid2"><div><div class="big ${sc.pass ? "pass" : "fail"}">${sc.pass ? "PASS" : "NOT YET"} · ${sc.pc}%</div>
+<p class="muted">${sc.pass ? "Every section is over its pass mark. Do it again on a fresh paper to prove it wasn't luck." : "Look at the section that failed: that's where tomorrow's drill time goes."}</p>
+${Object.entries(sc.by).map(([k, s]) => `<div class="secrow"><span>${esc(SECTIONS[k].name)}</span><em>${s.ok}/${s.n} · ${s.pc}%</em><em class="${s.pass ? "pass" : "fail"}">${s.pass ? "pass" : "fail"} (${SECTIONS[k].pass}%)</em></div>`).join("")}
+<div class="row" style="margin-top:16px"><button class="btn mag" type="button" id="cp">Copy result & challenge link</button><button class="btn" type="button" id="again">New paper</button>${wrong.length ? `<a class="btn" href="#drill-weak">Drill what I missed</a>` : ""}</div>
+<textarea class="copybox" id="cpbox" hidden readonly></textarea></div>
+<div><h3>Review (${wrong.length} to learn)</h3><div class="review">${wrong.map(({q, a}) => `<div><b>${esc(q.q)}</b><span class="small">${a ? `You said: <span class="fail">${esc(a.chosen)}</span><br>` : ""}Answer: <span class="pass">${esc(q.opts[0])}</span></span>${q.media && !q.mount ? `<div style="max-width:300px;margin-top:8px">${q.media}</div>` : ""}${q.reveal || ""}${q.exp ? `<p class="small muted">${esc(q.exp)}</p>` : ""}</div>`).join("") || "<p>Clean sheet. Nothing to review.</p>"}</div></div></div></div>`;
+  $("#cp", el).onclick = () => copyText(msg, $("#cpbox", el));
+  $("#again", el).onclick = () => { EX = null; location.hash = "exam"; route(); };
+}
+
+/* ---------- crew quiz ---------- */
+let CREW = null;
+const TITLES = ["Skipper", "First mate", "Deckhand", "Bait boy", "Bilge rat"];
+V.crew = el => {
+  if (CREW && CREW.i < CREW.total) return crewTurn(el);
+  if (CREW && CREW.i >= CREW.total) return crewEnd(el);
+  const names = S.crew.length ? S.crew : ["", ""];
+  el.innerHTML = `<div class="wrap">${head("Crew quiz", "For the group around the braai. Pass the phone, or put it on a TV. Each player answers in turn; the explanation shows after every question, so everyone learns.")}
+<div class="grid2"><div class="qcard"><h3>Who's playing?</h3><div id="names" style="display:grid;gap:8px;margin:12px 0">${names.map((n, i) => `<input type="text" class="nm" maxlength="18" placeholder="Player ${i + 1}" value="${esc(n)}" style="min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px">`).join("")}</div>
+<div class="row"><button class="btn sm" type="button" id="add">Add player</button></div>
+<div class="field" style="margin-top:14px"><label for="rounds">Questions each</label><select id="rounds" class="gsel"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+<label for="ctopic">Topic</label><select id="ctopic" class="gsel"><option value="mix">Everything (with lights & buoys)</option>${Object.keys(TOPICS).filter(t => poolFor(t).length).map(t => `<option value="${t}">${esc(TOPICS[t].name)}</option>`).join("")}</select></div>
+<div class="row" style="margin-top:16px"><button class="btn mag" type="button" id="go">Start the quiz</button></div></div>
+<div><h3>Scoring</h3><p>10 points for a right answer. Three in a row earns a 5-point bonus on top. Last place at the end gets a title they won't like.</p></div></div></div>`;
+  $("#add", el).onclick = () => { if ($$(".nm", el).length >= 8) return; const i = document.createElement("input"); i.type = "text"; i.className = "nm"; i.maxLength = 18; i.placeholder = "Player " + ($$(".nm", el).length + 1); i.style.cssText = $(".nm", el).style.cssText; $("#names", el).append(i); i.focus(); };
+  $("#go", el).onclick = () => {
+    const ps = $$(".nm", el).map(i => i.value.trim()).filter(Boolean);
+    if (ps.length < 1) { toast("Add at least one name"); return; }
+    S.crew = ps; save();
+    const per = +$("#rounds", el).value;
+    CREW = {players:ps.map(n => ({n, s:0, st:0})), per, total:per * ps.length, i:0, topic:$("#ctopic", el).value};
+    route();
+  };
+};
+function crewTurn(el) {
+  const p = CREW.players[CREW.i % CREW.players.length], gi = grade().gi;
+  let it;
+  if (CREW.topic === "mix") { const x = rnd(); it = x < .12 ? genLight(rnd, gi) : x < .2 ? genBuoy(rnd, gi) : x < .25 ? genShape(rnd, gi) : pick(poolFor("all")); }
+  else it = pick(poolFor(CREW.topic));
+  const board = () => CREW.players.slice().sort((a, b) => b.s - a.s).map((x, i) => `<li class="${x === p ? "me" : ""}"><span>${i + 1}</span><span>${esc(x.n)}</span><span>${x.s}</span></li>`).join("");
+  el.innerHTML = `<div class="wrap"><div class="vhead"><div><div class="muted small">Question ${CREW.i + 1} of ${CREW.total}</div><div class="turn">${esc(p.n)}, you're up</div></div><button class="btn sm" type="button" id="stop">End game</button></div>
+<div class="qwrap"><div id="q"></div><aside><ol class="board" id="board">${board()}</ol></aside></div></div>`;
+  renderQ($("#q", el), it, {nextLabel:CREW.i + 1 >= CREW.total ? "See the final scores" : "Pass to the next player",
+    onAnswer:ok => { if (ok) { p.st++; p.s += 10 + (p.st >= 3 ? 5 : 0); } else p.st = 0; if (it.id) record(it.id, ok); $("#board", el).innerHTML = board(); },
+    onNext:() => { CREW.i++; route(); window.scrollTo(0, 0); }});
+  $("#stop", el).onclick = () => { CREW.total = CREW.i; route(); };
+}
+function crewEnd(el) {
+  const ps = CREW.players.slice().sort((a, b) => b.s - a.s);
+  el.innerHTML = `<div class="wrap">${head("Final scores", "")}<ol class="board" style="max-width:560px">${ps.map((x, i) => `<li><span>${i + 1}</span><span>${esc(x.n)} · <span class="muted">${i === ps.length - 1 && ps.length > 2 ? TITLES[4] : TITLES[Math.min(i, 3)]}</span></span><span>${x.s}</span></li>`).join("")}</ol>
+<div class="row" style="margin-top:16px"><button class="btn mag" type="button" id="re">Rematch</button><button class="btn" type="button" id="new">New players</button></div></div>`;
+  $("#re", el).onclick = () => { CREW.players.forEach(p => { p.s = 0; p.st = 0; }); CREW.i = 0; CREW.total = CREW.per * CREW.players.length; route(); };
+  $("#new", el).onclick = () => { CREW = null; route(); };
+}
+
+/* ---------- notes ---------- */
+V.notes = el => {
+  el.innerHTML = `<div class="wrap">${head("Cram notes", "Read a section, then drill it straight away. Reading alone doesn't stick; answering questions does.")}
+<div class="field" style="margin-bottom:10px"><input type="search" id="find" placeholder="Search notes, e.g. flares, west cardinal, MAYDAY" style="flex:1;min-width:0"></div>
+<nav class="ntoc" aria-label="Sections">${NOTES.map(n => `<a href="#notes" data-go="${n.id}">${esc(n.title)}</a>`).join("")}</nav>
+${NOTES.map(n => `<section class="note" id="n-${n.id}"><h2>${esc(n.title)}${n.topic ? `<a class="btn sm" href="#drill-${n.topic}">Drill this</a>` : ""}</h2><div class="scroll">${n.html}</div></section>`).join("")}</div>`;
+  $$("[data-go]", el).forEach(a => a.onclick = e => { e.preventDefault(); $("#n-" + a.dataset.go).scrollIntoView({behavior:"smooth"}); });
+  $("#find", el).oninput = e => { const q = e.target.value.toLowerCase().trim(); $$(".note", el).forEach(s => s.hidden = !!q && !s.textContent.toLowerCase().includes(q)); };
+};
+
+/* ================= router ================= */
+const NAV = [["home", "Home"], ["drill", "Drill"], ["lights", "Night lights"], ["sounds", "Sounds"], ["buoys", "Buoys"], ["exam", "Mock exam"], ["crew", "Crew quiz"], ["notes", "Cram notes"]];
+function route() {
+  stopAudio(); ACTIVE = null;
+  const h = decodeURIComponent(location.hash.slice(1)) || "home", i = h.indexOf("-");
+  const v = i > 0 ? h.slice(0, i) : h, arg = i > 0 ? h.slice(i + 1) : "";
+  const name = V[v] ? v : "home";
+  $$(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.v === name ? "page" : "false"));
+  const main = $("#main"); main.innerHTML = "";
+  const sec = document.createElement("section"); sec.className = "view"; main.append(sec);
+  V[name](sec, arg);
+  const tab = $(`.tabs a[data-v="${name}"]`); if (tab) tab.scrollIntoView({block:"nearest", inline:"nearest"});
+}
+$("#tabs").innerHTML = NAV.map(([v, l]) => `<a href="#${v}" data-v="${v}">${l}</a>`).join("");
+const gsel = $("#grade");
+gsel.innerHTML = GRADES.map(g => `<option value="${g.id}">${g.short}</option>`).join("");
+gsel.value = grade().id;
+gsel.onchange = () => { S.grade = gsel.value; save(); toast("Questions now match the " + grade().name); route(); };
+$("#reset").onclick = e => { const b = e.target; if (b.dataset.sure) { S.box = {}; S.gr = {}; S.ans = 0; S.ok = 0; S.step = 0; S.exams = []; save(); b.textContent = "Progress reset"; delete b.dataset.sure; route(); } else { b.dataset.sure = 1; b.textContent = "Tap again to wipe all progress"; } };
+$("#qcount").textContent = ITEMS.length;
+window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+route();
+}
+
+</script>
+</body>
+</html>
